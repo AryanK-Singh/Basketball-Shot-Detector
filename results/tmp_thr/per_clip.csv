@@ -1,0 +1,424 @@
+method,rule,kalman,fps_factor,clip_id,video,truth,pred,correct,reason,net_energy,cross_frame,frames_with_detection,frames
+classical,config (descent+net:rescue),on,1/1,test_06_shot001,test_06,made,made,1,"down through rim at x=1085, fell through the net (rim 1032-1130)",78.84,43,27,49
+classical,config (descent+net:rescue),on,1/1,test_06_shot002,test_06,made,miss,0,never above rim,14.23,,31,57
+classical,config (descent+net:rescue),on,1/1,test_06_shot003,test_06,made,miss,0,through rim at x=1066 but deflected sideways (rim 1032-1130),19.8,46,33,67
+classical,config (descent+net:rescue),on,1/1,test_06_shot004,test_06,made,made,1,"down through rim at x=1078, fell through the net (rim 1032-1130)",10.56,45,33,68
+classical,config (descent+net:rescue),on,1/1,test_06_shot005,test_06,made,made,1,"down through rim at x=1042, fell through the net (rim 1032-1130)",94.77,50,35,53
+classical,config (descent+net:rescue),on,1/1,test_06_shot006,test_06,made,miss,0,never above rim,10.74,,36,62
+classical,config (descent+net:rescue),on,1/1,test_06_shot007,test_06,made,miss,0,lost above rim,2.22,,60,94
+classical,config (descent+net:rescue),on,1/1,test_06_shot008,test_06,made,made,1,"down through rim at x=1108, fell through the net (rim 1078-1173)",4.28,47,24,55
+classical,config (descent+net:rescue),on,1/1,test_06_shot009,test_06,made,made,1,"down through rim at x=1127, fell through the net (rim 1077-1173)",6.57,49,46,63
+classical,config (descent+net:rescue),on,1/1,test_06_shot010,test_06,miss,miss,1,crossed outside rim at x=1476 (rim 1077-1174),4.64,43,69,97
+classical,config (descent+net:rescue),on,1/1,test_06_shot011,test_06,miss,miss,1,lost above rim,3.5,,88,134
+classical,config (descent+net:rescue),on,1/1,test_06_shot012,test_06,made,made,1,"down through rim at x=1058, fell through the net (rim 1020-1110)",23.03,50,34,61
+classical,config (descent+net:rescue),on,1/1,test_06_shot013,test_06,made,made,1,"down through rim at x=1078, fell through the net (rim 1018-1108)",3.04,48,26,56
+classical,config (descent+net:rescue),on,1/1,test_06_shot014,test_06,made,miss,0,crossed outside rim at x=589 (rim 1018-1112),3.42,33,61,104
+classical,config (descent+net:rescue),on,1/1,test_06_shot015,test_06,miss,miss,1,through rim at x=1074 but bounced back up (rim 1018-1113),6.37,70,69,111
+classical,config (descent+net:rescue),on,1/1,test_06_shot016,test_06,made,miss,0,lost above rim,8.09,,42,65
+classical,config (descent+net:rescue),on,1/1,test_06_shot017,test_06,made,made,1,"down through rim at x=1061, fell through the net (rim 1011-1102)",17.09,45,55,66
+classical,config (descent+net:rescue),on,1/1,test_06_shot018,test_06,made,miss,0,crossed outside rim at x=514 (rim 1011-1104),4.11,63,53,106
+classical,config (descent+net:rescue),on,1/1,test_06_shot019,test_06,made,made,1,"down through rim at x=1063, fell through the net (rim 1008-1102)",7.13,72,54,89
+classical,config (descent+net:rescue),on,1/1,test_06_shot020,test_06,miss,miss,1,crossed outside rim at x=1174 (rim 1010-1106),12.36,115,79,122
+classical,config (descent+net:rescue),on,1/1,test_06_shot021,test_06,miss,miss,1,crossed outside rim at x=1197 (rim 1044-1136),11.45,118,109,126
+classical,config (descent+net:rescue),on,1/1,test_06_shot022,test_06,miss,miss,1,crossed outside rim at x=1263 (rim 1042-1136),13.0,86,61,91
+classical,config (descent+net:rescue),on,1/1,test_06_shot023,test_06,made,miss,0,crossed outside rim at x=495 (rim 968-1060),3.7,38,76,121
+classical,config (descent+net:rescue),on,1/1,test_06_shot024,test_06,made,made,1,"down through rim at x=1034, fell through the net (rim 970-1060)",39.53,77,32,85
+classical,config (descent+net:rescue),on,1/1,test_06_shot025,test_06,miss,miss,1,crossed outside rim at x=480 (rim 970-1059),3.15,98,72,128
+classical,config (descent+net:rescue),on,1/1,test_06_shot026,test_06,made,miss,0,never above rim,6.21,,62,89
+classical,config (descent+net:rescue),on,1/1,test_06_shot027,test_06,made,miss,0,crossed outside rim at x=-327 (rim 1378-1478),12.82,45,53,70
+classical,config (descent+net:rescue),on,1/1,test_06_shot028,test_06,miss,miss,1,crossed outside rim at x=1618 (rim 1374-1478),3.74,85,65,86
+classical,config (descent+net:rescue),on,1/1,test_06_shot029,test_06,made,miss,0,crossed outside rim at x=419 (rim 1094-1191),7.11,78,66,90
+classical,config (descent+net:rescue),on,1/1,test_06_shot030,test_06,made,miss,0,lost above rim,17.23,,54,65
+classical,config (descent+net:rescue),on,1/1,test_06_shot031,test_06,made,made,1,"down through rim at x=1131, fell through the net (rim 1092-1190)",3.8,88,88,102
+classical,config (descent+net:rescue),on,1/1,test_06_shot032,test_06,made,miss,0,lost above rim,3.78,,45,69
+classical,config (descent+net:rescue),on,1/1,test_06_shot033,test_06,made,miss,0,crossed outside rim at x=946 (rim 1095-1190),6.75,12,48,57
+classical,config (descent+net:rescue),on,1/1,test_06_shot034,test_06,made,miss,0,crossed outside rim at x=458 (rim 1092-1190),3.5,37,63,87
+classical,config (descent+net:rescue),on,1/1,test_06_shot035,test_06,made,miss,0,crossed outside rim at x=522 (rim 1094-1192),2.17,12,43,57
+classical,config (descent+net:rescue),on,1/1,test_06_shot036,test_06,miss,miss,1,crossed outside rim at x=473 (rim 1094-1190),2.36,30,98,118
+classical,config (descent+net:rescue),on,1/1,test_06_shot037,test_06,made,made,1,"down through rim at x=1177, fell through the net (rim 1095-1190)",6.8,72,58,87
+classical,config (descent+net:rescue),on,1/1,test_06_shot038,test_06,made,miss,0,crossed outside rim at x=512 (rim 1094-1190),11.91,26,36,64
+classical,config (descent+net:rescue),on,1/1,test_06_shot039,test_06,made,miss,0,crossed outside rim at x=394 (rim 1092-1191),10.13,24,25,59
+classical,config (descent+net:rescue),on,1/1,test_06_shot040,test_06,made,miss,0,crossed outside rim at x=1357 (rim 1092-1185),7.09,30,25,55
+classical,config (descent+net:rescue),on,1/1,test_06_shot041,test_06,miss,miss,1,lost above rim,16.45,,81,118
+classical,config (descent+net:rescue),on,1/1,test_06_shot042,test_06,miss,miss,1,crossed outside rim at x=1063 (rim 1080-1168),1.7,90,75,98
+classical,config (descent+net:rescue),on,1/1,test_06_shot043,test_06,made,made,1,"down through rim at x=1077, fell through the net (rim 1077-1173)",42.06,60,33,64
+classical,config (descent+net:rescue),on,1/1,test_06_shot044,test_06,made,miss,0,crossed outside rim at x=1934 (rim 1076-1170),50.34,53,64,71
+classical,config (descent+net:rescue),on,1/1,test_06_shot045,test_06,miss,miss,1,crossed outside rim at x=539 (rim 1077-1173),4.4,100,110,142
+classical,config (descent+net:rescue),on,1/1,test_06_shot046,test_06,made,made,1,"down through rim at x=1120, fell through the net (rim 1084-1185)",9.7,76,59,96
+classical,config (descent+net:rescue),on,1/1,test_06_shot047,test_06,miss,miss,1,crossed outside rim at x=2573 (rim 1086-1182),2.05,47,107,119
+classical,config (descent+net:rescue),on,1/1,test_06_shot048,test_06,miss,miss,1,never above rim,4.2,,53,72
+classical,config (descent+net:rescue),on,1/1,test_06_shot049,test_06,made,miss,0,never above rim,5.7,,32,58
+classical,config (descent+net:rescue),on,1/1,test_06_shot050,test_06,made,made,1,"down through rim at x=1153, fell through the net (rim 1100-1194)",53.29,54,47,78
+classical,config (descent+net:rescue),on,1/1,test_06_shot051,test_06,miss,miss,1,lost above rim,5.33,,89,117
+classical,config (descent+net:rescue),on,1/1,test_06_shot052,test_06,made,made,1,"down through rim at x=1091, fell through the net (rim 1052-1150)",2.2,43,76,95
+classical,config (descent+net:rescue),on,1/1,test_06_shot053,test_06,made,miss,0,never above rim,3.33,,64,94
+classical,config (descent+net:rescue),on,1/1,test_06_shot055,test_06,miss,miss,1,crossed outside rim at x=1208 (rim 1056-1149),3.8,127,105,136
+classical,config (descent+net:rescue),on,1/1,test_06_shot056,test_06,miss,miss,1,crossed outside rim at x=373 (rim 978-1070),1.9,27,102,127
+classical,config (descent+net:rescue),on,1/1,test_06_shot057,test_06,miss,miss,1,crossed outside rim at x=1526 (rim 1374-1479),3.66,123,121,136
+classical,config (descent+net:rescue),on,1/1,test_06_shot058,test_06,miss,miss,1,never above rim,14.42,,110,129
+classical,config (descent+net:rescue),on,1/1,test_07_shot001,test_07,made,miss,0,never above rim,6.2,,25,39
+classical,config (descent+net:rescue),on,1/1,test_07_shot002,test_07,made,made,1,"down through rim at x=355, lost in the net (rim 296-412)",42.22,31,22,35
+classical,config (descent+net:rescue),on,1/1,test_07_shot003,test_07,miss,made,0,"down through rim at x=382, fell through the net (rim 296-412)",7.36,37,35,50
+classical,config (descent+net:rescue),on,1/1,test_07_shot004,test_07,made,made,1,"down through rim at x=351, fell through the net (rim 296-412)",18.59,21,23,35
+classical,config (descent+net:rescue),on,1/1,test_07_shot005,test_07,made,made,1,"down through rim at x=366, fell through the net (rim 296-412)",10.55,46,39,60
+classical,config (descent+net:rescue),on,1/1,test_07_shot006,test_07,made,made,1,"down through rim at x=371, fell through the net (rim 296-412)",236.93,41,32,50
+classical,config (descent+net:rescue),on,1/1,test_07_shot007,test_07,made,made,1,"down through rim at x=353, fell through the net (rim 296-412)",62.6,41,31,55
+classical,config (descent+net:rescue),on,1/1,test_07_shot008,test_07,miss,miss,1,crossed outside rim at x=1528 (rim 296-412),48.25,35,40,59
+classical,config (descent+net:rescue),on,1/1,test_07_shot009,test_07,made,made,1,"down through rim at x=395, fell through the net (rim 296-412)",9.5,38,22,44
+classical,config (descent+net:rescue),on,1/1,test_07_shot010,test_07,miss,miss,1,crossed outside rim at x=282 (rim 296-412),3.24,41,42,53
+classical,config (descent+net:rescue),on,1/1,test_07_shot011,test_07,made,made,1,"down through rim at x=357, fell through the net (rim 296-412)",323.03,36,30,51
+classical,config (descent+net:rescue),on,1/1,test_07_shot012,test_07,made,made,1,"down through rim at x=342, fell through the net (rim 296-412)",6.53,35,32,45
+classical,config (descent+net:rescue),on,1/1,test_07_shot013,test_07,miss,made,0,"down through rim at x=355, fell through the net (rim 296-412)",1.67,34,36,48
+classical,config (descent+net:rescue),on,1/1,test_07_shot014,test_07,made,miss,0,never above rim,3.6,,43,60
+classical,config (descent+net:rescue),on,1/1,test_07_shot015,test_07,made,made,1,"down through rim at x=343, lost in the net (rim 296-412)",3.52,30,39,48
+classical,config (descent+net:rescue),on,1/1,test_07_shot016,test_07,miss,miss,1,through rim at x=400 but deflected sideways (rim 296-412),4.23,25,25,36
+classical,config (descent+net:rescue),on,1/1,test_07_shot017,test_07,miss,made,0,"down through rim at x=370, fell through the net (rim 296-412)",2.67,26,39,47
+classical,config (descent+net:rescue),on,1/1,test_07_shot018,test_07,made,made,1,"down through rim at x=361, fell through the net (rim 296-412)",14.88,29,20,32
+classical,config (descent+net:rescue),on,1/1,test_07_shot019,test_07,made,miss,0,lost above rim,7.36,,28,37
+classical,config (descent+net:rescue),on,1/1,test_07_shot020,test_07,made,miss,0,never above rim,10.03,,32,45
+classical,config (descent+net:rescue),on,1/1,test_07_shot021,test_07,miss,made,0,"down through rim at x=350, fell through the net (rim 296-412)",2.3,22,29,40
+classical,config (descent+net:rescue),on,1/1,test_07_shot022,test_07,made,made,1,"down through rim at x=352, fell through the net (rim 296-412)",5.01,23,23,39
+classical,config (descent+net:rescue),on,1/1,test_07_shot023,test_07,made,made,1,"down through rim at x=356, fell through the net (rim 296-412)",6.76,39,23,48
+classical,config (descent+net:rescue),on,1/1,test_07_shot024,test_07,made,miss,0,crossed outside rim at x=286 (rim 296-412),16.01,36,23,38
+classical,config (descent+net:rescue),on,1/1,test_07_shot025,test_07,miss,miss,1,crossed outside rim at x=286 (rim 296-412),1.51,28,24,39
+classical,config (descent+net:rescue),on,1/1,test_07_shot026,test_07,made,miss,0,lost above rim,9.82,,18,26
+classical,config (descent+net:rescue),on,1/1,test_07_shot027,test_07,made,made,1,"down through rim at x=358, fell through the net (rim 296-412)",7.28,25,26,37
+classical,config (descent+net:rescue),on,1/1,test_07_shot028,test_07,made,made,1,"down through rim at x=356, fell through the net (rim 296-412)",6.52,27,24,39
+classical,config (descent+net:rescue),on,1/1,test_07_shot029,test_07,made,made,1,"down through rim at x=359, fell through the net (rim 296-412)",14.92,28,20,34
+classical,config (descent+net:rescue),on,1/1,test_07_shot030,test_07,made,made,1,"down through rim at x=360, fell through the net (rim 296-412)",3.91,29,23,39
+classical,config (descent+net:rescue),on,1/1,test_07_shot031,test_07,made,made,1,"down through rim at x=353, fell through the net (rim 296-412)",2.74,34,37,61
+classical,config (descent+net:rescue),on,1/1,test_07_shot032,test_07,made,miss,0,through rim at x=343 but bounced back up (rim 296-412),2.72,30,32,50
+classical,config (descent+net:rescue),on,1/1,test_07_shot033,test_07,miss,miss,1,through rim at x=396 but bounced back up (rim 296-412),1.31,33,30,49
+classical,config (descent+net:rescue),on,1/1,test_17_shot001,test_17,miss,made,0,"down through rim at x=1260, fell through the net (rim 1222-1298)",2.55,36,42,62
+classical,config (descent+net:rescue),on,1/1,test_17_shot002,test_17,miss,made,0,"down through rim at x=1265, fell through the net (rim 1220-1287)",3.17,34,37,55
+classical,config (descent+net:rescue),on,1/1,test_17_shot003,test_17,miss,miss,1,through rim at x=1254 but deflected sideways (rim 1220-1287),2.96,71,67,90
+classical,config (descent+net:rescue),on,1/1,test_17_shot004,test_17,made,made,1,"down through rim at x=1252, fell through the net (rim 1220-1287)",79.6,36,37,51
+classical,config (descent+net:rescue),on,1/1,test_17_shot005,test_17,made,made,1,"down through rim at x=1231, fell through the net (rim 1220-1287)",79.37,34,30,46
+classical,config (descent+net:rescue),on,1/1,test_17_shot006,test_17,miss,made,0,"down through rim at x=1226, fell through the net (rim 1220-1287)",16.86,33,40,54
+classical,config (descent+net:rescue),on,1/1,test_17_shot007,test_17,miss,miss,1,through rim at x=1268 but deflected sideways (rim 1220-1287),25.45,37,39,56
+classical,config (descent+net:rescue),on,1/1,test_17_shot008,test_17,miss,miss,1,crossed outside rim at x=1214 (rim 1220-1287),5.47,33,53,66
+classical,config (descent+net:rescue),on,1/1,test_17_shot009,test_17,made,made,1,"down through rim at x=1238, fell through the net (rim 1214-1287)",161.98,33,33,47
+classical,config (descent+net:rescue),on,1/1,test_17_shot010,test_17,miss,made,0,"down through rim at x=1235, fell through the net (rim 1214-1287)",6.69,33,34,58
+classical,config (descent+net:rescue),on,1/1,test_17_shot011,test_17,miss,made,0,"down through rim at x=1225, fell through the net (rim 1214-1287)",18.59,53,39,58
+classical,config (descent+net:rescue),on,1/1,test_17_shot012,test_17,miss,miss,1,crossed outside rim at x=1335 (rim 1214-1287),3.22,41,51,67
+classical,config (descent+net:rescue),on,1/1,test_17_shot013,test_17,made,made,1,"down through rim at x=1255, fell through the net (rim 1214-1287)",9.09,35,44,61
+classical,config (descent+net:rescue),on,1/1,test_17_shot014,test_17,miss,miss,1,through rim at x=1235 but bounced back up (rim 1214-1287),7.31,34,35,54
+classical,config (descent+net:rescue),on,1/1,test_17_shot015,test_17,made,miss,0,through rim at x=1264 but deflected sideways (rim 1214-1287),300.4,33,23,43
+classical,config (descent+net:rescue),on,1/1,test_17_shot016,test_17,miss,miss,1,through rim at x=1257 but bounced back up (rim 1214-1287),3.92,36,37,55
+classical,config (descent+net:rescue),on,1/1,test_17_shot017,test_17,miss,miss,1,never above rim,11.54,,41,57
+classical,config (descent+net:rescue),on,1/1,test_17_shot018,test_17,made,made,1,"down through rim at x=1239, fell through the net (rim 1214-1287)",45.1,32,31,44
+classical,config (descent+net:rescue),on,1/1,test_17_shot019,test_17,miss,miss,1,through rim at x=1263 but deflected sideways (rim 1214-1287),8.48,34,23,47
+classical,config (descent+net:rescue),on,1/1,test_17_shot020,test_17,made,miss,0,through rim at x=1227 but bounced back up (rim 1214-1287),1.76,33,76,92
+classical,config (descent+net:rescue),on,1/1,test_17_shot021,test_17,miss,miss,1,crossed outside rim at x=1120 (rim 1214-1287),18.88,33,31,55
+classical,config (descent+net:rescue),on,1/1,test_17_shot022,test_17,miss,miss,1,through rim at x=1221 but bounced back up (rim 1214-1287),7.37,34,48,70
+classical,config (descent+net:rescue),on,1/1,test_17_shot023,test_17,made,made,1,"down through rim at x=1262, fell through the net (rim 1214-1287)",2.25,32,45,66
+classical,config (descent+net:rescue),on,1/1,test_17_shot024,test_17,made,made,1,"down through rim at x=1234, fell through the net (rim 1214-1287)",132.98,36,39,50
+classical,config (descent+net:rescue),on,1/1,test_17_shot025,test_17,made,made,1,"down through rim at x=1244, fell through the net (rim 1214-1287)",148.17,35,50,56
+classical,config (descent+net:rescue),on,1/1,test_17_shot026,test_17,miss,miss,1,crossed outside rim at x=1206 (rim 1214-1287),34.15,38,38,51
+classical,config (descent+net:rescue),on,1/1,test_17_shot027,test_17,made,made,1,"down through rim at x=1228, fell through the net (rim 1214-1287)",183.02,35,41,49
+classical,config (descent+net:rescue),on,1/1,test_17_shot028,test_17,miss,made,0,"down through rim at x=1245, fell through the net (rim 1214-1287)",91.56,56,41,60
+classical,config (descent+net:rescue),on,1/1,test_17_shot029,test_17,miss,miss,1,through rim at x=1226 but bounced back up (rim 1214-1287),5.86,33,44,62
+classical,config (descent+net:rescue),on,1/1,test_17_shot030,test_17,made,made,1,"down through rim at x=1235, fell through the net (rim 1214-1287)",1.49,33,66,77
+classical,config (descent+net:rescue),on,1/1,test_17_shot031,test_17,made,made,1,"down through rim at x=1247, fell through the net (rim 1214-1287)",231.1,41,37,54
+classical,config (descent+net:rescue),on,1/1,test_17_shot032,test_17,made,made,1,"down through rim at x=1250, fell through the net (rim 1214-1287)",87.24,35,31,51
+classical,config (descent+net:rescue),on,1/1,test_17_shot033,test_17,miss,made,0,"down through rim at x=1248, fell through the net (rim 1214-1287)",8.63,36,47,59
+classical,config (descent+net:rescue),on,1/1,test_17_shot034,test_17,miss,made,0,"down through rim at x=1251, fell through the net (rim 1214-1287)",30.66,36,42,57
+classical,config (descent+net:rescue),on,1/1,test_17_shot035,test_17,made,miss,0,through rim at x=1256 but deflected sideways (rim 1214-1287),45.96,36,47,59
+classical,config (descent+net:rescue),on,1/1,test_17_shot036,test_17,miss,made,0,"down through rim at x=1254, fell through the net (rim 1214-1287)",4.87,33,36,60
+classical,config (descent+net:rescue),on,1/1,test_17_shot037,test_17,miss,miss,1,through rim at x=1228 but bounced back up (rim 1214-1287),12.88,34,39,64
+classical,config (descent+net:rescue),on,1/1,test_17_shot038,test_17,made,miss,0,through rim at x=1251 but deflected sideways (rim 1214-1287),2.01,34,81,102
+classical,config (descent+net:rescue),on,1/1,test_17_shot039,test_17,miss,made,0,"down through rim at x=1261, fell through the net (rim 1214-1287)",9.31,32,40,54
+classical,config (descent+net:rescue),on,1/1,test_17_shot040,test_17,miss,made,0,"down through rim at x=1251, fell through the net (rim 1214-1287)",6.29,35,56,68
+classical,config (descent+net:rescue),on,1/1,test_17_shot041,test_17,miss,made,0,"down through rim at x=1219, fell through the net (rim 1214-1287)",6.39,36,44,64
+classical,config (descent+net:rescue),on,1/1,test_17_shot042,test_17,miss,miss,1,through rim at x=1272 but deflected sideways (rim 1214-1287),7.63,32,29,47
+classical,config (descent+net:rescue),on,1/1,test_17_shot043,test_17,miss,made,0,"down through rim at x=1233, fell through the net (rim 1214-1287)",8.43,35,32,60
+classical,config (descent+net:rescue),on,1/1,test_17_shot044,test_17,miss,made,0,"down through rim at x=1217, fell through the net (rim 1214-1287)",94.74,39,38,51
+classical,config (descent+net:rescue),on,1/1,test_17_shot045,test_17,miss,made,0,"down through rim at x=1227, fell through the net (rim 1214-1287)",27.48,36,37,56
+classical,config (descent+net:rescue),on,1/1,test_17_shot046,test_17,miss,made,0,"down through rim at x=1226, fell through the net (rim 1214-1287)",15.8,40,58,71
+classical,config (descent+net:rescue),on,1/1,test_17_shot047,test_17,miss,made,0,"down through rim at x=1240, fell through the net (rim 1214-1287)",5.54,33,42,63
+classical,config (descent+net:rescue),on,1/1,test_17_shot048,test_17,miss,made,0,"down through rim at x=1225, fell through the net (rim 1214-1287)",6.42,38,48,66
+classical,config (descent+net:rescue),on,1/1,test_17_shot049,test_17,miss,made,0,"down through rim at x=1268, fell through the net (rim 1214-1287)",28.23,54,44,60
+classical,config (descent+net:rescue),on,1/1,test_17_shot050,test_17,miss,made,0,"down through rim at x=1219, fell through the net (rim 1214-1287)",7.39,33,44,63
+classical,config (descent+net:rescue),on,1/1,test_17_shot051,test_17,miss,made,0,"down through rim at x=1252, fell through the net (rim 1214-1287)",19.34,35,37,57
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot001,test_06,made,made,1,"down through rim at x=1086, fell through the net (rim 1032-1130)",78.84,43,8,49
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot002,test_06,made,made,1,"down through rim at x=1093, fell through the net (rim 1032-1130)",41.1,45,9,57
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot003,test_06,made,made,1,"down through rim at x=1059, fell through the net (rim 1032-1130)",19.8,46,8,67
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot004,test_06,made,made,1,"down through rim at x=1068, fell through the net (rim 1032-1130)",9.65,42,7,68
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot005,test_06,made,miss,0,crossed outside rim at x=1174 (rim 1032-1130),87.69,49,3,53
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot006,test_06,made,made,1,"down through rim at x=1143, fell through the net (rim 1077-1172)",23.74,44,4,62
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot007,test_06,made,made,1,"down through rim at x=1144, fell through the net (rim 1076-1173)",2.26,46,4,94
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot008,test_06,made,made,1,"down through rim at x=1119, fell through the net (rim 1078-1173)",4.46,48,4,55
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot009,test_06,made,miss,0,crossed outside rim at x=1199 (rim 1077-1173),9.02,56,3,63
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot010,test_06,miss,miss,1,lost above rim,6.94,,2,97
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot011,test_06,miss,miss,1,lost above rim,3.5,,9,134
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot012,test_06,made,made,1,"down through rim at x=1048, fell through the net (rim 1020-1110)",21.91,49,9,61
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot013,test_06,made,made,1,"down through rim at x=1070, fell through the net (rim 1018-1108)",2.74,46,14,56
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot014,test_06,made,made,1,"down through rim at x=1092, fell through the net (rim 1018-1112)",7.27,54,15,104
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot015,test_06,miss,made,0,"down through rim at x=1048, fell through the net (rim 1018-1113)",2.85,38,20,111
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot016,test_06,made,made,1,"down through rim at x=1084, fell through the net (rim 1011-1106)",15.69,44,11,65
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot017,test_06,made,made,1,"down through rim at x=1062, fell through the net (rim 1011-1102)",17.09,45,8,66
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot018,test_06,made,made,1,"down through rim at x=1079, fell through the net (rim 1011-1104)",7.91,89,19,106
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot019,test_06,made,made,1,"down through rim at x=1060, fell through the net (rim 1008-1102)",4.69,46,18,89
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot020,test_06,miss,made,0,"down through rim at x=1069, fell through the net (rim 1010-1106)",15.12,75,19,122
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot021,test_06,miss,made,0,"down through rim at x=1102, fell through the net (rim 1044-1136)",16.48,75,12,126
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot022,test_06,miss,miss,1,crossed outside rim at x=1144 (rim 1042-1136),11.87,70,16,91
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot023,test_06,made,made,1,"down through rim at x=1011, fell through the net (rim 968-1060)",12.85,73,21,121
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot024,test_06,made,made,1,"down through rim at x=1000, fell through the net (rim 970-1060)",13.53,47,21,85
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot025,test_06,miss,made,0,"down through rim at x=1015, fell through the net (rim 970-1059)",3.96,77,53,128
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot026,test_06,made,made,1,"down through rim at x=1432, fell through the net (rim 1372-1478)",7.33,49,7,89
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot027,test_06,made,made,1,"down through rim at x=1407, fell through the net (rim 1378-1478)",19.41,56,10,70
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot028,test_06,miss,made,0,"down through rim at x=1404, fell through the net (rim 1374-1478)",3.63,60,11,86
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot029,test_06,made,made,1,"down through rim at x=1134, fell through the net (rim 1094-1191)",5.37,50,8,90
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot030,test_06,made,made,1,"down through rim at x=1164, fell through the net (rim 1090-1192)",52.82,54,5,65
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot031,test_06,made,made,1,"down through rim at x=1127, fell through the net (rim 1092-1190)",1.93,44,6,102
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot032,test_06,made,made,1,"down through rim at x=1157, fell through the net (rim 1089-1182)",9.9,58,13,69
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot033,test_06,made,made,1,"down through rim at x=1161, fell through the net (rim 1095-1190)",14.94,42,8,57
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot034,test_06,made,made,1,"down through rim at x=1107, fell through the net (rim 1092-1190)",4.52,51,6,87
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot035,test_06,made,made,1,"down through rim at x=1155, fell through the net (rim 1094-1192)",4.07,41,6,57
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot036,test_06,miss,made,0,"down through rim at x=1124, fell through the net (rim 1094-1190)",7.14,68,7,118
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot037,test_06,made,made,1,"down through rim at x=1168, fell through the net (rim 1095-1190)",6.14,46,7,87
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot038,test_06,made,made,1,"down through rim at x=1155, fell through the net (rim 1094-1190)",22.84,48,10,64
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot039,test_06,made,made,1,"down through rim at x=1153, fell through the net (rim 1092-1191)",18.84,44,11,59
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot040,test_06,made,made,1,"down through rim at x=1139, fell through the net (rim 1092-1185)",13.32,46,10,55
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot041,test_06,miss,made,0,"down through rim at x=1129, fell through the net (rim 1092-1190)",18.44,75,11,118
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot042,test_06,miss,miss,1,lost above rim,2.79,,4,98
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot043,test_06,made,miss,0,never above rim,11.21,,1,64
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot044,test_06,made,miss,0,crossed outside rim at x=1189 (rim 1076-1170),50.34,53,3,71
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot045,test_06,miss,made,0,"down through rim at x=1124, fell through the net (rim 1077-1173)",4.15,70,4,142
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot046,test_06,made,made,1,"down through rim at x=1153, fell through the net (rim 1084-1185)",7.4,53,7,96
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot047,test_06,miss,made,0,"down through rim at x=1125, fell through the net (rim 1086-1182)",3.91,82,7,119
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot048,test_06,miss,miss,1,lost above rim,4.2,,2,72
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot049,test_06,made,made,1,"down through rim at x=1157, fell through the net (rim 1100-1196)",15.35,46,7,58
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot050,test_06,made,miss,0,lost above rim,29.58,,1,78
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot051,test_06,miss,made,0,"down through rim at x=1189, fell through the net (rim 1101-1194)",6.29,77,14,117
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot052,test_06,made,made,1,"down through rim at x=1104, fell through the net (rim 1052-1150)",2.39,46,10,95
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot053,test_06,made,made,1,"down through rim at x=1134, fell through the net (rim 1052-1148)",3.72,51,8,94
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot055,test_06,miss,made,0,"down through rim at x=1128, fell through the net (rim 1056-1149)",2.31,49,21,136
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot056,test_06,miss,made,0,"down through rim at x=1013, fell through the net (rim 978-1070)",2.71,56,8,127
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot057,test_06,miss,made,0,"down through rim at x=1443, fell through the net (rim 1374-1479)",4.94,79,16,136
+pretrained,config (descent+net:rescue),on,1/1,test_06_shot058,test_06,miss,made,0,"down through rim at x=1140, fell through the net (rim 1068-1166)",13.91,74,9,129
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot001,test_07,made,miss,0,never above rim,6.2,,0,39
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot002,test_07,made,miss,0,never above rim,13.41,,0,35
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot003,test_07,miss,miss,1,never above rim,6.71,,0,50
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot004,test_07,made,miss,0,never above rim,11.34,,0,35
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot005,test_07,made,miss,0,never above rim,8.64,,0,60
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot006,test_07,made,made,1,never above rim; but net moved (energy 112.7),112.66,,0,50
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot007,test_07,made,made,1,never above rim; but net moved (energy 41.2),41.17,,0,55
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot008,test_07,miss,made,0,never above rim; but net moved (energy 46.5),46.52,,0,59
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot009,test_07,made,miss,0,never above rim,6.85,,0,44
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot010,test_07,miss,miss,1,never above rim,4.87,,0,53
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot011,test_07,made,made,1,never above rim; but net moved (energy 211.7),211.74,,0,51
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot012,test_07,made,miss,0,never above rim,4.68,,0,45
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot013,test_07,miss,miss,1,never above rim,2.04,,0,48
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot014,test_07,made,miss,0,never above rim,3.6,,0,60
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot015,test_07,made,miss,0,never above rim,3.28,,0,48
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot016,test_07,miss,miss,1,never above rim,3.13,,0,36
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot017,test_07,miss,miss,1,never above rim,2.78,,0,47
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot018,test_07,made,miss,0,never above rim,6.18,,0,32
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot019,test_07,made,miss,0,never above rim,7.36,,0,37
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot020,test_07,made,miss,0,never above rim,10.03,,0,45
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot021,test_07,miss,miss,1,never above rim,2.2,,0,40
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot022,test_07,made,miss,0,never above rim,3.7,,0,39
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot023,test_07,made,miss,0,never above rim,4.59,,0,48
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot024,test_07,made,miss,0,never above rim,7.04,,0,38
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot025,test_07,miss,miss,1,never above rim,1.66,,0,39
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot026,test_07,made,miss,0,never above rim,9.82,,0,26
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot027,test_07,made,miss,0,never above rim,4.18,,0,37
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot028,test_07,made,miss,0,never above rim,3.84,,0,39
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot029,test_07,made,miss,0,never above rim,5.94,,0,34
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot030,test_07,made,miss,0,never above rim,2.57,,0,39
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot031,test_07,made,miss,0,never above rim,2.77,,0,61
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot032,test_07,made,miss,0,never above rim,2.78,,0,50
+pretrained,config (descent+net:rescue),on,1/1,test_07_shot033,test_07,miss,miss,1,never above rim,3.46,,0,49
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot001,test_17,miss,miss,1,lost above rim,2.55,,7,62
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot002,test_17,miss,miss,1,lost above rim,3.28,,3,55
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot003,test_17,miss,miss,1,lost above rim,3.06,,7,90
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot004,test_17,made,made,1,lost above rim; but net moved (energy 52.2),52.2,,5,51
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot005,test_17,made,made,1,lost above rim; but net moved (energy 42.9),42.95,,3,46
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot006,test_17,miss,miss,1,lost above rim,14.55,,9,54
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot007,test_17,miss,miss,1,never above rim,20.07,,1,56
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot008,test_17,miss,miss,1,lost above rim,5.62,,4,66
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot009,test_17,made,made,1,lost above rim; but net moved (energy 98.9),98.92,,4,47
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot010,test_17,miss,miss,1,lost above rim,6.69,,3,58
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot011,test_17,miss,miss,1,never above rim,10.57,,2,58
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot012,test_17,miss,miss,1,lost above rim,4.41,,4,67
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot013,test_17,made,miss,0,lost above rim,9.32,,5,61
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot014,test_17,miss,miss,1,lost above rim,6.28,,1,54
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot015,test_17,made,made,1,never above rim; but net moved (energy 140.1),140.13,,4,43
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot016,test_17,miss,miss,1,lost above rim,3.58,,1,55
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot017,test_17,miss,miss,1,lost above rim,11.54,,3,57
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot018,test_17,made,miss,0,lost above rim,24.47,,5,44
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot019,test_17,miss,miss,1,lost above rim,5.67,,1,47
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot020,test_17,made,miss,0,lost above rim,7.32,,4,92
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot021,test_17,miss,miss,1,never above rim,16.94,,2,55
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot022,test_17,miss,miss,1,lost above rim,7.6,,3,70
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot023,test_17,made,miss,0,lost above rim,4.28,,3,66
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot024,test_17,made,made,1,lost above rim; but net moved (energy 81.7),81.65,,7,50
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot025,test_17,made,made,1,lost above rim; but net moved (energy 127.0),127.04,,4,56
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot026,test_17,miss,miss,1,lost above rim,19.98,,5,51
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot027,test_17,made,made,1,lost above rim; but net moved (energy 112.0),111.98,,4,49
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot028,test_17,miss,miss,1,lost above rim,29.59,,2,60
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot029,test_17,miss,miss,1,lost above rim,6.15,,6,62
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot030,test_17,made,miss,0,lost above rim,3.57,,5,77
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot031,test_17,made,made,1,lost above rim; but net moved (energy 133.6),133.58,,5,54
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot032,test_17,made,made,1,lost above rim; but net moved (energy 59.5),59.53,,4,51
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot033,test_17,miss,miss,1,lost above rim,8.16,,3,59
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot034,test_17,miss,miss,1,lost above rim,26.32,,4,57
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot035,test_17,made,made,1,lost above rim; but net moved (energy 42.7),42.67,,4,59
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot036,test_17,miss,miss,1,never above rim,4.87,,2,60
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot037,test_17,miss,miss,1,lost above rim,13.23,,10,64
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot038,test_17,made,miss,0,never above rim,8.54,,1,102
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot039,test_17,miss,miss,1,lost above rim,8.47,,8,54
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot040,test_17,miss,miss,1,lost above rim,6.47,,3,68
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot041,test_17,miss,miss,1,lost above rim,6.51,,5,64
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot042,test_17,miss,miss,1,lost above rim,8.16,,3,47
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot043,test_17,miss,miss,1,lost above rim,8.44,,3,60
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot044,test_17,miss,made,0,lost above rim; but net moved (energy 51.9),51.85,,2,51
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot045,test_17,miss,miss,1,lost above rim,23.16,,2,56
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot046,test_17,miss,miss,1,never above rim,16.09,,1,71
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot047,test_17,miss,miss,1,lost above rim,5.58,,4,63
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot048,test_17,miss,miss,1,lost above rim,6.44,,3,66
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot049,test_17,miss,miss,1,lost above rim,18.28,,2,60
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot050,test_17,miss,miss,1,never above rim,7.59,,1,63
+pretrained,config (descent+net:rescue),on,1/1,test_17_shot051,test_17,miss,miss,1,never above rim,17.41,,4,57
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot001,test_06,made,made,1,"down through rim at x=1086, fell through the net (rim 1032-1130)",78.84,43,24,49
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot002,test_06,made,miss,0,crossed outside rim at x=865 (rim 1032-1130),68.13,55,27,57
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot003,test_06,made,miss,0,crossed outside rim at x=500 (rim 1032-1130),10.15,19,55,67
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot004,test_06,made,made,1,"down through rim at x=1067, fell through the net (rim 1032-1130)",9.91,43,63,68
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot005,test_06,made,made,1,"down through rim at x=1097, fell through the net (rim 1032-1130)",55.06,43,40,53
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot006,test_06,made,made,1,"down through rim at x=1139, fell through the net (rim 1077-1172)",22.81,43,24,62
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot007,test_06,made,made,1,"down through rim at x=1107, fell through the net (rim 1076-1173)",4.22,87,62,94
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot008,test_06,made,made,1,"down through rim at x=1111, fell through the net (rim 1078-1173)",4.28,47,27,55
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot009,test_06,made,made,1,"down through rim at x=1130, fell through the net (rim 1077-1173)",6.57,49,38,63
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot010,test_06,miss,miss,1,crossed outside rim at x=471 (rim 1077-1174),4.31,41,81,97
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot011,test_06,miss,miss,1,crossed outside rim at x=1065 (rim 1089-1185),1.28,119,94,134
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot012,test_06,made,made,1,"down through rim at x=1103, fell through the net (rim 1020-1110)",32.37,58,61,61
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot013,test_06,made,made,1,"down through rim at x=1070, fell through the net (rim 1018-1108)",2.88,47,28,56
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot014,test_06,made,made,1,"down through rim at x=1095, fell through the net (rim 1018-1112)",7.27,54,54,104
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot015,test_06,miss,miss,1,crossed outside rim at x=461 (rim 1018-1113),6.5,110,51,111
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot016,test_06,made,made,1,"down through rim at x=1084, fell through the net (rim 1011-1106)",16.29,45,39,65
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot017,test_06,made,made,1,"down through rim at x=1061, fell through the net (rim 1011-1102)",17.09,45,49,66
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot018,test_06,made,miss,0,crossed outside rim at x=341 (rim 1011-1104),4.57,69,38,106
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot019,test_06,made,made,1,"down through rim at x=1057, fell through the net (rim 1008-1102)",4.69,46,89,89
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot020,test_06,miss,miss,1,crossed outside rim at x=427 (rim 1010-1106),8.02,51,99,122
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot021,test_06,miss,miss,1,crossed outside rim at x=1198 (rim 1044-1136),11.45,118,97,126
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot022,test_06,miss,miss,1,crossed outside rim at x=1244 (rim 1042-1136),6.52,45,47,91
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot023,test_06,made,made,1,"down through rim at x=1009, fell through the net (rim 968-1060)",12.85,73,46,121
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot024,test_06,made,made,1,"down through rim at x=1036, fell through the net (rim 970-1060)",37.13,76,22,85
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot025,test_06,miss,made,0,"down through rim at x=1008, fell through the net (rim 970-1059)",3.96,77,66,128
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot026,test_06,made,miss,0,never above rim,6.21,,89,89
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot027,test_06,made,made,1,"down through rim at x=1410, fell through the net (rim 1378-1478)",19.41,56,17,70
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot028,test_06,miss,made,0,"down through rim at x=1409, fell through the net (rim 1374-1478)",3.73,61,36,86
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot029,test_06,made,made,1,"down through rim at x=1124, fell through the net (rim 1094-1191)",7.39,79,90,90
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot030,test_06,made,made,1,"down through rim at x=1138, fell through the net (rim 1090-1192)",52.82,54,65,65
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot031,test_06,made,made,1,"down through rim at x=1133, fell through the net (rim 1092-1190)",4.92,95,102,102
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot032,test_06,made,made,1,"down through rim at x=1153, fell through the net (rim 1089-1182)",9.9,58,69,69
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot033,test_06,made,made,1,"down through rim at x=1166, fell through the net (rim 1095-1190)",15.58,43,57,57
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot034,test_06,made,made,1,"down through rim at x=1139, fell through the net (rim 1092-1190)",6.87,78,87,87
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot035,test_06,made,made,1,"down through rim at x=1145, fell through the net (rim 1094-1192)",4.07,41,57,57
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot036,test_06,miss,made,0,"down through rim at x=1122, fell through the net (rim 1094-1190)",7.16,69,118,118
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot037,test_06,made,made,1,"down through rim at x=1168, fell through the net (rim 1095-1190)",6.14,46,78,87
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot038,test_06,made,miss,0,crossed outside rim at x=603 (rim 1094-1190),13.91,33,64,64
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot039,test_06,made,miss,0,crossed outside rim at x=530 (rim 1092-1191),9.46,21,56,59
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot040,test_06,made,made,1,"down through rim at x=1137, fell through the net (rim 1092-1185)",13.32,46,25,55
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot041,test_06,miss,miss,1,crossed outside rim at x=615 (rim 1092-1190),9.22,53,118,118
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot042,test_06,miss,miss,1,crossed outside rim at x=1065 (rim 1080-1168),1.7,90,86,98
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot043,test_06,made,made,1,"down through rim at x=1132, fell through the net (rim 1077-1173)",27.62,49,40,64
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot044,test_06,made,miss,0,never above rim,22.51,,59,71
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot045,test_06,miss,miss,1,crossed outside rim at x=586 (rim 1077-1173),1.19,137,110,142
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot046,test_06,made,miss,0,lost above rim,6.6,,57,96
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot047,test_06,miss,made,0,"down through rim at x=1122, fell through the net (rim 1086-1182)",3.83,81,89,119
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot048,test_06,miss,miss,1,crossed outside rim at x=618 (rim 1101-1196),1.73,11,51,72
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot049,test_06,made,miss,0,crossed outside rim at x=492 (rim 1100-1196),7.72,26,37,58
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot050,test_06,made,miss,0,never above rim,29.58,,46,78
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot051,test_06,miss,miss,1,crossed outside rim at x=1290 (rim 1101-1194),4.27,113,78,117
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot052,test_06,made,made,1,"down through rim at x=1107, fell through the net (rim 1052-1150)",2.47,48,67,95
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot053,test_06,made,miss,0,crossed outside rim at x=405 (rim 1052-1148),1.59,28,61,94
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot055,test_06,miss,miss,1,crossed outside rim at x=1209 (rim 1056-1149),3.82,128,115,136
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot056,test_06,miss,made,0,"down through rim at x=1016, fell through the net (rim 978-1070)",2.73,57,68,127
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot057,test_06,miss,miss,1,crossed outside rim at x=1529 (rim 1374-1479),3.52,124,70,136
+finetuned,config (descent+net:rescue),on,1/1,test_06_shot058,test_06,miss,miss,1,crossed outside rim at x=926 (rim 1068-1166),8.84,118,101,129
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot001,test_07,made,miss,0,never above rim,6.2,,28,39
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot002,test_07,made,miss,0,never above rim,13.41,,17,35
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot003,test_07,miss,miss,1,never above rim,6.71,,26,50
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot004,test_07,made,miss,0,never above rim,11.34,,25,35
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot005,test_07,made,made,1,"down through rim at x=336, fell through the net (rim 296-412)",9.52,40,45,60
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot006,test_07,made,made,1,lost above rim; but net moved (energy 112.7),112.66,,35,50
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot007,test_07,made,made,1,never above rim; but net moved (energy 41.2),41.17,,44,55
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot008,test_07,miss,made,0,"down through rim at x=347, fell through the net (rim 296-412)",46.84,43,45,59
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot009,test_07,made,made,1,"down through rim at x=348, fell through the net (rim 296-412)",10.99,31,27,44
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot010,test_07,miss,made,0,"down through rim at x=365, fell through the net (rim 296-412)",3.24,41,24,53
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot011,test_07,made,made,1,lost above rim; but net moved (energy 211.7),211.74,,43,51
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot012,test_07,made,miss,0,never above rim,4.68,,23,45
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot013,test_07,miss,miss,1,never above rim,2.04,,34,48
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot014,test_07,made,miss,0,lost above rim,3.6,,23,60
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot015,test_07,made,miss,0,lost above rim,3.28,,34,48
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot016,test_07,miss,miss,1,never above rim,3.13,,27,36
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot017,test_07,miss,miss,1,never above rim,2.78,,32,47
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot018,test_07,made,miss,0,lost above rim,6.18,,13,32
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot019,test_07,made,miss,0,never above rim,7.36,,26,37
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot020,test_07,made,made,1,"down through rim at x=308, fell through the net (rim 296-412)",17.4,33,24,45
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot021,test_07,miss,miss,1,never above rim,2.2,,14,40
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot022,test_07,made,made,1,"down through rim at x=349, fell through the net (rim 296-412)",4.39,20,17,39
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot023,test_07,made,made,1,"down through rim at x=309, fell through the net (rim 296-412)",5.64,36,44,48
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot024,test_07,made,made,1,"down through rim at x=345, fell through the net (rim 296-412)",17.28,32,37,38
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot025,test_07,miss,miss,1,lost above rim,1.66,,38,39
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot026,test_07,made,miss,0,lost above rim,9.82,,24,26
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot027,test_07,made,miss,0,crossed outside rim at x=264 (rim 296-412),5.79,21,35,37
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot028,test_07,made,miss,0,never above rim,3.84,,38,39
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot029,test_07,made,miss,0,lost above rim,5.94,,33,34
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot030,test_07,made,miss,0,never above rim,2.57,,35,39
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot031,test_07,made,miss,0,never above rim,2.77,,57,61
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot032,test_07,made,made,1,"down through rim at x=334, fell through the net (rim 296-412)",2.69,26,47,50
+finetuned,config (descent+net:rescue),on,1/1,test_07_shot033,test_07,miss,made,0,"down through rim at x=365, fell through the net (rim 296-412)",3.15,25,49,49
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot001,test_17,miss,miss,1,never above rim,2.55,,4,62
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot002,test_17,miss,miss,1,crossed outside rim at x=1132 (rim 1220-1287),1.54,51,6,55
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot003,test_17,miss,miss,1,never above rim,3.06,,76,90
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot004,test_17,made,made,1,lost above rim; but net moved (energy 52.2),52.2,,5,51
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot005,test_17,made,miss,0,crossed outside rim at x=791 (rim 1220-1287),1.01,8,36,46
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot006,test_17,miss,miss,1,lost above rim,14.55,,13,54
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot007,test_17,miss,miss,1,crossed outside rim at x=1201 (rim 1220-1287),5.12,52,13,56
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot008,test_17,miss,miss,1,lost above rim,5.62,,6,66
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot009,test_17,made,made,1,lost above rim; but net moved (energy 98.9),98.92,,3,47
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot010,test_17,miss,miss,1,crossed outside rim at x=782 (rim 1214-1287),0.6,7,19,58
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot011,test_17,miss,miss,1,lost above rim,10.57,,9,58
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot012,test_17,miss,miss,1,never above rim,4.41,,40,67
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot013,test_17,made,miss,0,lost above rim,9.32,,2,61
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot014,test_17,miss,miss,1,lost above rim,6.28,,12,54
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot015,test_17,made,made,1,lost above rim; but net moved (energy 140.1),140.13,,35,43
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot016,test_17,miss,miss,1,lost above rim,3.58,,33,55
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot017,test_17,miss,miss,1,lost above rim,11.54,,13,57
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot018,test_17,made,miss,0,lost above rim,24.47,,6,44
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot019,test_17,miss,miss,1,lost above rim,5.67,,16,47
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot020,test_17,made,made,1,"down through rim at x=1234, fell through the net (rim 1214-1287)",10.9,88,5,92
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot021,test_17,miss,miss,1,lost above rim,16.94,,9,55
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot022,test_17,miss,miss,1,lost above rim,7.6,,9,70
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot023,test_17,made,miss,0,never above rim,4.28,,3,66
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot024,test_17,made,made,1,lost above rim; but net moved (energy 81.7),81.65,,14,50
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot025,test_17,made,made,1,never above rim; but net moved (energy 127.0),127.04,,3,56
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot026,test_17,miss,miss,1,lost above rim,19.98,,5,51
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot027,test_17,made,made,1,never above rim; but net moved (energy 112.0),111.98,,5,49
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot028,test_17,miss,made,0,"down through rim at x=1239, fell through the net (rim 1214-1287)",80.17,55,7,60
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot029,test_17,miss,miss,1,crossed outside rim at x=1167 (rim 1214-1287),4.02,57,5,62
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot030,test_17,made,miss,0,lost above rim,3.57,,2,77
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot031,test_17,made,made,1,lost above rim; but net moved (energy 133.6),133.58,,11,54
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot032,test_17,made,miss,0,crossed outside rim at x=1206 (rim 1214-1287),74.51,43,9,51
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot033,test_17,miss,miss,1,lost above rim,8.16,,52,59
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot034,test_17,miss,miss,1,lost above rim,26.32,,11,57
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot035,test_17,made,made,1,lost above rim; but net moved (energy 42.7),42.67,,18,59
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot036,test_17,miss,miss,1,lost above rim,4.87,,4,60
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot037,test_17,miss,miss,1,lost above rim,13.23,,6,64
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot038,test_17,made,miss,0,lost above rim,8.54,,8,102
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot039,test_17,miss,miss,1,crossed outside rim at x=1180 (rim 1214-1287),3.93,51,6,54
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot040,test_17,miss,miss,1,crossed outside rim at x=1163 (rim 1214-1287),1.41,64,11,68
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot041,test_17,miss,miss,1,crossed outside rim at x=774 (rim 1214-1287),0.58,4,12,64
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot042,test_17,miss,miss,1,crossed outside rim at x=1014 (rim 1214-1287),1.19,45,5,47
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot043,test_17,miss,miss,1,lost above rim,8.44,,16,60
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot044,test_17,miss,miss,1,crossed outside rim at x=1330 (rim 1214-1287),96.14,46,8,51
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot045,test_17,miss,miss,1,never above rim,23.16,,5,56
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot046,test_17,miss,miss,1,crossed outside rim at x=1176 (rim 1214-1287),0.68,64,34,71
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot047,test_17,miss,miss,1,lost above rim,5.58,,20,63
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot048,test_17,miss,miss,1,crossed outside rim at x=1176 (rim 1214-1287),1.93,60,33,66
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot049,test_17,miss,made,0,"down through rim at x=1260, fell through the net (rim 1214-1287)",39.55,57,9,60
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot050,test_17,miss,miss,1,crossed outside rim at x=1169 (rim 1214-1287),3.25,56,26,63
+finetuned,config (descent+net:rescue),on,1/1,test_17_shot051,test_17,miss,miss,1,lost above rim,17.41,,28,57

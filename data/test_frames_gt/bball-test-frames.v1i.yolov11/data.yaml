@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 3
+names: ['extra_basketball', 'hoop', 'target_basketball']
+
+roboflow:
+  workspace: aryan-singh-wnqje
+  project: bball-test-frames
+  version: 1
+  license: Private
+  url: https://app.roboflow.com/aryan-singh-wnqje/bball-test-frames/1

@@ -1,0 +1,181 @@
+method,kalman,fps_factor,clip_id,video,truth,pred,correct,reason,frames_with_detection,frames
+pretrained,on,1/1,test_06_shot001,test_06,made,made,1,down through rim at x=1089 (rim 1032-1130),5,49
+pretrained,on,1/1,test_06_shot002,test_06,made,miss,0,lost above rim,4,57
+pretrained,on,1/1,test_06_shot003,test_06,made,miss,0,lost above rim,4,67
+pretrained,on,1/1,test_06_shot004,test_06,made,made,1,down through rim at x=1069 (rim 1032-1130),8,68
+pretrained,on,1/1,test_06_shot005,test_06,made,made,1,down through rim at x=1109 (rim 1032-1130),9,53
+pretrained,on,1/1,test_06_shot006,test_06,made,miss,0,lost above rim,3,62
+pretrained,on,1/1,test_06_shot007,test_06,made,miss,0,lost above rim,3,94
+pretrained,on,1/1,test_06_shot008,test_06,made,miss,0,lost above rim,3,55
+pretrained,on,1/1,test_06_shot009,test_06,made,miss,0,lost above rim,3,63
+pretrained,on,1/1,test_06_shot010,test_06,miss,miss,1,lost above rim,4,97
+pretrained,on,1/1,test_06_shot011,test_06,miss,miss,1,crossed outside rim at x=1191 (rim 1089-1185),10,134
+pretrained,on,1/1,test_06_shot012,test_06,made,made,1,down through rim at x=1058 (rim 1020-1110),11,61
+pretrained,on,1/1,test_06_shot013,test_06,made,miss,0,lost above rim,7,56
+pretrained,on,1/1,test_06_shot014,test_06,made,miss,0,lost above rim,8,104
+pretrained,on,1/1,test_06_shot015,test_06,miss,made,0,down through rim at x=1099 (rim 1018-1113),11,111
+pretrained,on,1/1,test_06_shot016,test_06,made,made,1,down through rim at x=1091 (rim 1011-1106),12,65
+pretrained,on,1/1,test_06_shot017,test_06,made,miss,0,lost above rim,7,66
+pretrained,on,1/1,test_06_shot018,test_06,made,made,1,down through rim at x=1086 (rim 1011-1104),14,106
+pretrained,on,1/1,test_06_shot019,test_06,made,made,1,down through rim at x=1065 (rim 1008-1102),17,89
+pretrained,on,1/1,test_06_shot020,test_06,miss,made,0,down through rim at x=1079 (rim 1010-1106),14,122
+pretrained,on,1/1,test_06_shot021,test_06,miss,made,0,down through rim at x=1100 (rim 1044-1136),20,126
+pretrained,on,1/1,test_06_shot022,test_06,miss,miss,1,crossed outside rim at x=1138 (rim 1042-1136),22,91
+pretrained,on,1/1,test_06_shot023,test_06,made,made,1,down through rim at x=1013 (rim 968-1060),19,121
+pretrained,on,1/1,test_06_shot024,test_06,made,made,1,down through rim at x=1031 (rim 970-1060),18,85
+pretrained,on,1/1,test_06_shot025,test_06,miss,made,0,down through rim at x=1019 (rim 970-1059),25,128
+pretrained,on,1/1,test_06_shot026,test_06,made,miss,0,lost above rim,7,89
+pretrained,on,1/1,test_06_shot027,test_06,made,made,1,down through rim at x=1412 (rim 1378-1478),6,70
+pretrained,on,1/1,test_06_shot028,test_06,miss,made,0,down through rim at x=1411 (rim 1374-1478),12,86
+pretrained,on,1/1,test_06_shot029,test_06,made,made,1,down through rim at x=1141 (rim 1094-1191),9,90
+pretrained,on,1/1,test_06_shot030,test_06,made,made,1,down through rim at x=1142 (rim 1090-1192),10,65
+pretrained,on,1/1,test_06_shot031,test_06,made,miss,0,lost above rim,7,102
+pretrained,on,1/1,test_06_shot032,test_06,made,made,1,down through rim at x=1162 (rim 1089-1182),20,69
+pretrained,on,1/1,test_06_shot033,test_06,made,made,1,down through rim at x=1168 (rim 1095-1190),6,57
+pretrained,on,1/1,test_06_shot034,test_06,made,made,1,down through rim at x=1107 (rim 1092-1190),8,87
+pretrained,on,1/1,test_06_shot035,test_06,made,made,1,down through rim at x=1157 (rim 1094-1192),7,57
+pretrained,on,1/1,test_06_shot036,test_06,miss,made,0,down through rim at x=1123 (rim 1094-1190),28,118
+pretrained,on,1/1,test_06_shot037,test_06,made,made,1,down through rim at x=1173 (rim 1095-1190),12,87
+pretrained,on,1/1,test_06_shot038,test_06,made,made,1,down through rim at x=1152 (rim 1094-1190),11,64
+pretrained,on,1/1,test_06_shot039,test_06,made,made,1,down through rim at x=1151 (rim 1092-1191),15,59
+pretrained,on,1/1,test_06_shot040,test_06,made,made,1,down through rim at x=1142 (rim 1092-1185),11,55
+pretrained,on,1/1,test_06_shot041,test_06,miss,made,0,down through rim at x=1129 (rim 1092-1190),13,118
+pretrained,on,1/1,test_06_shot042,test_06,miss,miss,1,lost above rim,8,98
+pretrained,on,1/1,test_06_shot043,test_06,made,miss,0,lost above rim,5,64
+pretrained,on,1/1,test_06_shot044,test_06,made,miss,0,lost above rim,5,71
+pretrained,on,1/1,test_06_shot045,test_06,miss,made,0,down through rim at x=1121 (rim 1077-1173),9,142
+pretrained,on,1/1,test_06_shot046,test_06,made,made,1,down through rim at x=1147 (rim 1084-1185),5,96
+pretrained,on,1/1,test_06_shot047,test_06,miss,made,0,down through rim at x=1124 (rim 1086-1182),16,119
+pretrained,on,1/1,test_06_shot048,test_06,miss,miss,1,lost above rim,5,72
+pretrained,on,1/1,test_06_shot049,test_06,made,miss,0,lost above rim,3,58
+pretrained,on,1/1,test_06_shot050,test_06,made,miss,0,lost above rim,7,78
+pretrained,on,1/1,test_06_shot051,test_06,miss,made,0,down through rim at x=1167 (rim 1101-1194),14,117
+pretrained,on,1/1,test_06_shot052,test_06,made,made,1,down through rim at x=1126 (rim 1052-1150),8,95
+pretrained,on,1/1,test_06_shot053,test_06,made,made,1,down through rim at x=1144 (rim 1052-1148),11,94
+pretrained,on,1/1,test_06_shot055,test_06,miss,made,0,down through rim at x=1111 (rim 1056-1149),20,136
+pretrained,on,1/1,test_06_shot056,test_06,miss,made,0,down through rim at x=1016 (rim 978-1070),12,127
+pretrained,on,1/1,test_06_shot057,test_06,miss,made,0,down through rim at x=1448 (rim 1374-1479),18,136
+pretrained,on,1/1,test_06_shot058,test_06,miss,miss,1,lost above rim,13,129
+pretrained,on,1/1,test_07_shot001,test_07,made,miss,0,never above rim,0,39
+pretrained,on,1/1,test_07_shot002,test_07,made,miss,0,never above rim,0,35
+pretrained,on,1/1,test_07_shot003,test_07,miss,miss,1,never above rim,0,50
+pretrained,on,1/1,test_07_shot004,test_07,made,miss,0,never above rim,0,35
+pretrained,on,1/1,test_07_shot005,test_07,made,miss,0,never above rim,0,60
+pretrained,on,1/1,test_07_shot006,test_07,made,miss,0,never above rim,0,50
+pretrained,on,1/1,test_07_shot007,test_07,made,miss,0,never above rim,0,55
+pretrained,on,1/1,test_07_shot008,test_07,miss,miss,1,never above rim,0,59
+pretrained,on,1/1,test_07_shot009,test_07,made,miss,0,never above rim,1,44
+pretrained,on,1/1,test_07_shot010,test_07,miss,miss,1,never above rim,0,53
+pretrained,on,1/1,test_07_shot011,test_07,made,miss,0,never above rim,0,51
+pretrained,on,1/1,test_07_shot012,test_07,made,miss,0,never above rim,0,45
+pretrained,on,1/1,test_07_shot013,test_07,miss,miss,1,never above rim,0,48
+pretrained,on,1/1,test_07_shot014,test_07,made,miss,0,never above rim,0,60
+pretrained,on,1/1,test_07_shot015,test_07,made,miss,0,never above rim,0,48
+pretrained,on,1/1,test_07_shot016,test_07,miss,miss,1,never above rim,0,36
+pretrained,on,1/1,test_07_shot017,test_07,miss,miss,1,never above rim,0,47
+pretrained,on,1/1,test_07_shot018,test_07,made,miss,0,never above rim,0,32
+pretrained,on,1/1,test_07_shot019,test_07,made,miss,0,never above rim,0,37
+pretrained,on,1/1,test_07_shot020,test_07,made,miss,0,never above rim,0,45
+pretrained,on,1/1,test_07_shot021,test_07,miss,miss,1,never above rim,0,40
+pretrained,on,1/1,test_07_shot022,test_07,made,miss,0,never above rim,0,39
+pretrained,on,1/1,test_07_shot023,test_07,made,miss,0,never above rim,0,48
+pretrained,on,1/1,test_07_shot024,test_07,made,miss,0,never above rim,0,38
+pretrained,on,1/1,test_07_shot025,test_07,miss,miss,1,never above rim,0,39
+pretrained,on,1/1,test_07_shot026,test_07,made,miss,0,never above rim,0,26
+pretrained,on,1/1,test_07_shot027,test_07,made,miss,0,never above rim,0,37
+pretrained,on,1/1,test_07_shot028,test_07,made,miss,0,never above rim,0,39
+pretrained,on,1/1,test_07_shot029,test_07,made,miss,0,never above rim,0,34
+pretrained,on,1/1,test_07_shot030,test_07,made,miss,0,never above rim,0,39
+pretrained,on,1/1,test_07_shot031,test_07,made,miss,0,never above rim,0,61
+pretrained,on,1/1,test_07_shot032,test_07,made,miss,0,never above rim,0,50
+pretrained,on,1/1,test_07_shot033,test_07,miss,miss,1,never above rim,0,49
+finetuned,on,1/1,test_06_shot001,test_06,made,made,1,down through rim at x=1085 (rim 1032-1130),23,49
+finetuned,on,1/1,test_06_shot002,test_06,made,made,1,down through rim at x=1096 (rim 1032-1130),18,57
+finetuned,on,1/1,test_06_shot003,test_06,made,miss,0,never above rim,67,67
+finetuned,on,1/1,test_06_shot004,test_06,made,miss,0,never above rim,68,68
+finetuned,on,1/1,test_06_shot005,test_06,made,made,1,down through rim at x=1086 (rim 1032-1130),53,53
+finetuned,on,1/1,test_06_shot006,test_06,made,miss,0,crossed outside rim at x=484 (rim 1077-1172),62,62
+finetuned,on,1/1,test_06_shot007,test_06,made,miss,0,crossed outside rim at x=1344 (rim 1076-1173),51,94
+finetuned,on,1/1,test_06_shot008,test_06,made,miss,0,never above rim,55,55
+finetuned,on,1/1,test_06_shot009,test_06,made,miss,0,crossed outside rim at x=693 (rim 1077-1173),63,63
+finetuned,on,1/1,test_06_shot010,test_06,miss,made,0,down through rim at x=1159 (rim 1077-1174),93,97
+finetuned,on,1/1,test_06_shot011,test_06,miss,miss,1,crossed outside rim at x=688 (rim 1089-1185),134,134
+finetuned,on,1/1,test_06_shot012,test_06,made,miss,0,never above rim,61,61
+finetuned,on,1/1,test_06_shot013,test_06,made,made,1,down through rim at x=1073 (rim 1018-1108),22,56
+finetuned,on,1/1,test_06_shot014,test_06,made,made,1,down through rim at x=1099 (rim 1018-1112),48,104
+finetuned,on,1/1,test_06_shot015,test_06,miss,miss,1,crossed outside rim at x=590 (rim 1018-1113),63,111
+finetuned,on,1/1,test_06_shot016,test_06,made,miss,0,crossed outside rim at x=304 (rim 1011-1106),65,65
+finetuned,on,1/1,test_06_shot017,test_06,made,made,1,down through rim at x=1045 (rim 1011-1102),65,66
+finetuned,on,1/1,test_06_shot018,test_06,made,miss,0,never above rim,102,106
+finetuned,on,1/1,test_06_shot019,test_06,made,miss,0,never above rim,56,89
+finetuned,on,1/1,test_06_shot020,test_06,miss,miss,1,crossed outside rim at x=539 (rim 1010-1106),122,122
+finetuned,on,1/1,test_06_shot021,test_06,miss,miss,1,crossed outside rim at x=1192 (rim 1044-1136),126,126
+finetuned,on,1/1,test_06_shot022,test_06,miss,miss,1,crossed outside rim at x=1268 (rim 1042-1136),91,91
+finetuned,on,1/1,test_06_shot023,test_06,made,miss,0,never above rim,121,121
+finetuned,on,1/1,test_06_shot024,test_06,made,made,1,down through rim at x=1031 (rim 970-1060),8,85
+finetuned,on,1/1,test_06_shot025,test_06,miss,miss,1,never above rim,100,128
+finetuned,on,1/1,test_06_shot026,test_06,made,miss,0,never above rim,89,89
+finetuned,on,1/1,test_06_shot027,test_06,made,miss,0,never above rim,70,70
+finetuned,on,1/1,test_06_shot028,test_06,miss,miss,1,never above rim,86,86
+finetuned,on,1/1,test_06_shot029,test_06,made,made,1,down through rim at x=1125 (rim 1094-1191),90,90
+finetuned,on,1/1,test_06_shot030,test_06,made,made,1,down through rim at x=1143 (rim 1090-1192),65,65
+finetuned,on,1/1,test_06_shot031,test_06,made,miss,0,crossed outside rim at x=1046 (rim 1092-1190),102,102
+finetuned,on,1/1,test_06_shot032,test_06,made,miss,0,crossed outside rim at x=1020 (rim 1089-1182),69,69
+finetuned,on,1/1,test_06_shot033,test_06,made,miss,0,never above rim,57,57
+finetuned,on,1/1,test_06_shot034,test_06,made,miss,0,crossed outside rim at x=1044 (rim 1092-1190),87,87
+finetuned,on,1/1,test_06_shot035,test_06,made,miss,0,crossed outside rim at x=587 (rim 1094-1192),57,57
+finetuned,on,1/1,test_06_shot036,test_06,miss,miss,1,crossed outside rim at x=1197 (rim 1094-1190),118,118
+finetuned,on,1/1,test_06_shot037,test_06,made,miss,0,crossed outside rim at x=474 (rim 1095-1190),87,87
+finetuned,on,1/1,test_06_shot038,test_06,made,miss,0,never above rim,64,64
+finetuned,on,1/1,test_06_shot039,test_06,made,miss,0,never above rim,55,59
+finetuned,on,1/1,test_06_shot040,test_06,made,miss,0,crossed outside rim at x=566 (rim 1092-1185),55,55
+finetuned,on,1/1,test_06_shot041,test_06,miss,miss,1,never above rim,118,118
+finetuned,on,1/1,test_06_shot042,test_06,miss,miss,1,crossed outside rim at x=1050 (rim 1080-1168),98,98
+finetuned,on,1/1,test_06_shot043,test_06,made,miss,0,crossed outside rim at x=595 (rim 1077-1173),62,64
+finetuned,on,1/1,test_06_shot044,test_06,made,miss,0,never above rim,71,71
+finetuned,on,1/1,test_06_shot045,test_06,miss,miss,1,crossed outside rim at x=741 (rim 1077-1173),142,142
+finetuned,on,1/1,test_06_shot046,test_06,made,made,1,down through rim at x=1087 (rim 1084-1185),95,96
+finetuned,on,1/1,test_06_shot047,test_06,miss,miss,1,crossed outside rim at x=857 (rim 1086-1182),119,119
+finetuned,on,1/1,test_06_shot048,test_06,miss,miss,1,crossed outside rim at x=1627 (rim 1101-1196),72,72
+finetuned,on,1/1,test_06_shot049,test_06,made,miss,0,never above rim,58,58
+finetuned,on,1/1,test_06_shot050,test_06,made,miss,0,never above rim,78,78
+finetuned,on,1/1,test_06_shot051,test_06,miss,miss,1,crossed outside rim at x=1287 (rim 1101-1194),117,117
+finetuned,on,1/1,test_06_shot052,test_06,made,made,1,down through rim at x=1058 (rim 1052-1150),87,95
+finetuned,on,1/1,test_06_shot053,test_06,made,miss,0,crossed outside rim at x=969 (rim 1052-1148),94,94
+finetuned,on,1/1,test_06_shot055,test_06,miss,miss,1,crossed outside rim at x=1008 (rim 1056-1149),136,136
+finetuned,on,1/1,test_06_shot056,test_06,miss,miss,1,never above rim,127,127
+finetuned,on,1/1,test_06_shot057,test_06,miss,made,0,down through rim at x=1464 (rim 1374-1479),136,136
+finetuned,on,1/1,test_06_shot058,test_06,miss,miss,1,never above rim,129,129
+finetuned,on,1/1,test_07_shot001,test_07,made,miss,0,never above rim,38,39
+finetuned,on,1/1,test_07_shot002,test_07,made,miss,0,never above rim,35,35
+finetuned,on,1/1,test_07_shot003,test_07,miss,miss,1,never above rim,48,50
+finetuned,on,1/1,test_07_shot004,test_07,made,miss,0,never above rim,35,35
+finetuned,on,1/1,test_07_shot005,test_07,made,miss,0,never above rim,60,60
+finetuned,on,1/1,test_07_shot006,test_07,made,miss,0,lost above rim,50,50
+finetuned,on,1/1,test_07_shot007,test_07,made,miss,0,never above rim,55,55
+finetuned,on,1/1,test_07_shot008,test_07,miss,miss,1,never above rim,59,59
+finetuned,on,1/1,test_07_shot009,test_07,made,miss,0,never above rim,44,44
+finetuned,on,1/1,test_07_shot010,test_07,miss,miss,1,never above rim,51,53
+finetuned,on,1/1,test_07_shot011,test_07,made,miss,0,never above rim,50,51
+finetuned,on,1/1,test_07_shot012,test_07,made,miss,0,never above rim,45,45
+finetuned,on,1/1,test_07_shot013,test_07,miss,miss,1,never above rim,47,48
+finetuned,on,1/1,test_07_shot014,test_07,made,miss,0,never above rim,60,60
+finetuned,on,1/1,test_07_shot015,test_07,made,miss,0,never above rim,47,48
+finetuned,on,1/1,test_07_shot016,test_07,miss,made,0,down through rim at x=325 (rim 296-412),36,36
+finetuned,on,1/1,test_07_shot017,test_07,miss,made,0,down through rim at x=343 (rim 296-412),47,47
+finetuned,on,1/1,test_07_shot018,test_07,made,made,1,down through rim at x=316 (rim 296-412),31,32
+finetuned,on,1/1,test_07_shot019,test_07,made,miss,0,never above rim,36,37
+finetuned,on,1/1,test_07_shot020,test_07,made,miss,0,never above rim,44,45
+finetuned,on,1/1,test_07_shot021,test_07,miss,miss,1,never above rim,39,40
+finetuned,on,1/1,test_07_shot022,test_07,made,miss,0,never above rim,39,39
+finetuned,on,1/1,test_07_shot023,test_07,made,miss,0,never above rim,47,48
+finetuned,on,1/1,test_07_shot024,test_07,made,miss,0,never above rim,38,38
+finetuned,on,1/1,test_07_shot025,test_07,miss,made,0,down through rim at x=371 (rim 296-412),39,39
+finetuned,on,1/1,test_07_shot026,test_07,made,miss,0,never above rim,26,26
+finetuned,on,1/1,test_07_shot027,test_07,made,miss,0,never above rim,37,37
+finetuned,on,1/1,test_07_shot028,test_07,made,miss,0,never above rim,39,39
+finetuned,on,1/1,test_07_shot029,test_07,made,miss,0,never above rim,33,34
+finetuned,on,1/1,test_07_shot030,test_07,made,miss,0,never above rim,38,39
+finetuned,on,1/1,test_07_shot031,test_07,made,miss,0,never above rim,54,61
+finetuned,on,1/1,test_07_shot032,test_07,made,miss,0,never above rim,47,50
+finetuned,on,1/1,test_07_shot033,test_07,miss,miss,1,never above rim,39,49

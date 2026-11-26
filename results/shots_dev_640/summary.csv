@@ -1,0 +1,4 @@
+method,kalman,fps_factor,clips,accuracy,made_recall,miss_recall,balanced_acc,made_precision,made->made,made->miss,miss->miss,miss->made
+always made (baseline),-,-,90,0.6888888888888889,1.0,0.0,0.5,,,,,
+pretrained,on,1/1,90,0.5222222222222223,0.532258064516129,0.5,0.5161290322580645,0.7021276595744681,33,29,14,14
+finetuned,on,1/1,90,0.4777777777777778,0.43548387096774194,0.5714285714285714,0.5034562211981567,0.6923076923076923,27,35,16,12

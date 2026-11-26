@@ -25,13 +25,16 @@ def main():
     p.add_argument("--images", required=True)
     p.add_argument("--weights", default="yolo11n.pt")
     p.add_argument("--conf", type=float, default=0.15)
+    p.add_argument("--imgsz", type=int, default=640,
+                   help="inference size; 1280 finds small/distant balls much more often (slower)")
     args = p.parse_args()
 
     model = YOLO(args.weights)
     paths = sorted(glob.glob(os.path.join(args.images, "*.jpg")))
     with_ball = 0
     for path in paths:
-        r = model.predict(path, conf=args.conf, classes=[COCO_SPORTS_BALL], verbose=False)[0]
+        r = model.predict(path, conf=args.conf, imgsz=args.imgsz,
+                          classes=[COCO_SPORTS_BALL], verbose=False)[0]
         lines = [
             f"0 {x:.6f} {y:.6f} {w:.6f} {h:.6f}"
             for x, y, w, h in r.boxes.xywhn.tolist()
