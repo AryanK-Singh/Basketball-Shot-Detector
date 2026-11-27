@@ -11,7 +11,7 @@ We compare three ball detectors inside the same pipeline:
 | B1 `pretrained` | YOLO11n with COCO weights, class "sports ball" |
 | B2 `finetuned` | YOLO11n fine-tuned on the public xsc basketball dataset (`training/weights/best.pt`) |
 
-Each clip then goes through the same steps: static-candidate filter, Kalman tracker with RTS smoother,
+Each clip then goes through the same steps: static-candidate filter, Kalman tracker (optional RTS smoother),
 and a made/miss rule (ball crosses rim height downward between the rim edges, checked by a descent test
 and by motion of the net).
 
@@ -84,8 +84,8 @@ python evaluation/eval_detection.py --gt data/test_frames_gt --clips data/test_c
 | `results/shots_<clip folder>/` | `summary.csv` (per method, tracker on/off, frame rate), `breakdown.csv` (by angle, lighting, video), `per_clip.csv` |
 | `results/detection/` | Detection precision / recall against the hand-annotated test frames |
 
-`--investigate` adds the ablations: Kalman tracker off, and every 2nd / 4th frame. Set `tracker: smooth: false`
-in `config.yaml` to run the tracker without the RTS smoother.
+`--investigate` adds the ablations: Kalman tracker off, and every 2nd / 4th frame. The report's main results use
+the filter alone (`tracker: smooth: false`); set `smooth: true` in `config.yaml` for the RTS smoother extension (Table 4).
 
 ## Automatic mode
 
