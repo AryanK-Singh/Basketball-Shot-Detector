@@ -30,6 +30,7 @@ tracker:
   q_vel: 4.0
   q_acc: 0.05
   init_vel_std: 40.0
+  smooth: true         # RTS smoother: backward pass that also uses later detections
 
 shot_logic:
   rim_margin: 0.0
