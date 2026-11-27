@@ -3,12 +3,14 @@ Shared detector interface. Every method (classical, pretrained YOLO, fine-tuned 
 implements this, so the tracker, make/miss logic and evaluation never need to know
 which detector produced the detections.
 
-Coordinates are always in ORIGINAL frame pixels (same as rim_points.json).
+Coordinates are always in original frame pixels (same as rim_points.json).
 """
 from dataclasses import dataclass
 from typing import List, Optional
 
 
+# one ball candidate. every detector returns these, so the rest of the code doesn't care
+# whether it came from colour thresholding or YOLO
 @dataclass
 class Detection:
     x: float      # ball centre, pixels
@@ -31,5 +33,6 @@ class Detector:
 
     def detect_all(self, frame, max_candidates: int = 5) -> List[Detection]:
         """All plausible ball candidates in this frame, best first (default: just detect())."""
+        # fallback for detectors that only ever find one thing; the real detectors override this
         d = self.detect(frame)
         return [d] if d is not None else []

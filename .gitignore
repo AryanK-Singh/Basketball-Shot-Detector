@@ -1,18 +1,26 @@
-# Virtual environments
-venv/
 .venv/
-env/
-raw_videos/
-
+__pycache__/
 raw_videos/
 *.mp4
 *.mkv
-
-# Python cache
-__pycache__/
-*.pyc
-
-# Scratch output
-runs/
+*.pt
+data/frames_to_label/
+data/frames_mid/
+data/preview/
+data/rim_frames/
+data/test_frames_gt/
+results/detections/
+results/detections_640/
+results/detections_1280/
+results/net_motion/
+results/auto/
+results/rim_check*/
+results/failures/
 results/tmp_*/
+runs/
+*.zip
+*.pyc
 dets/
+recorded_videos/
+*.MOV
+*.mov

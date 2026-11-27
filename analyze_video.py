@@ -1,29 +1,35 @@
 """
-analyze_video.py - AUTOMATIC MODE. Give it any fixed-camera shooting video, of any length;
-it finds the rim, finds every shot, decides made/miss, and reports the shooting percentage.
-No cutting, labelling or rim clicking.
+analyze_video.py - automatic mode: runs the whole pipeline on a full, uncut shooting video.
+Finds the rim, splits the video into shot attempts, labels each one made/miss and gives the
+shooting percentage. Nothing has to be cut, labelled or clicked beforehand.
 
 Usage (repo root):
     python analyze_video.py --video raw_videos/own_01.mp4
     python analyze_video.py --video raw_videos/*.mp4 --method finetuned --stride 2
-    python analyze_video.py --video raw_videos/test_03.mp4 --rim-from data/rim_points.json   # manual rim
+    python analyze_video.py --video raw_videos/test_03.mp4 --rim-from data/rim_points.json
 
-Steps:
-  1. Read the whole video once: ball detector on every frame (or every --stride frames),
-     rim detector (fine-tuned YOLO's rim/hoop class) every few seconds.
-  2. Kalman-track the ball through the whole video.
-  3. Find shot attempts: the ball rising above rim height near the rim (bounces merged).
-  4. Apply the same made/miss rule as the clip pipeline to each attempt.
-  5. Write results and an annotated video.
+Options:
+    --method     classical | pretrained | finetuned  (ball detector, default finetuned)
+    --stride N   only process every Nth frame (2 = about twice as fast)
+    --rim-from   use the clicked rims in rim_points.json instead of detecting the rim
+    --no-video   skip writing the annotated video
 
-Output in results/auto/<video name>/:
-    shots.csv       shot number, start/end time, MADE/MISS, reason
+How it works:
+  1. One pass over the video: ball detector on every processed frame, rim detector
+     (fine-tuned YOLO's rim/hoop class) every few seconds.
+  2. The Kalman tracker follows the ball through the whole video.
+  3. Shot attempts = times the ball goes above rim height near the rim (rim bounces merged).
+  4. Each attempt goes through the same made/miss rule as the clip pipeline.
+  5. Results and an annotated video are written out.
+
+Output folder results/auto/<video>_<method>_<auto_rim|manual_rim>/:
+    shots.csv       shot number, start/end time, made/miss, reason
     summary.json    totals and shooting percentage
-    rims.json       auto-detected rim over time (for checking)
-    annotated.mp4   video with rim, ball trail, running tally, MADE/MISS banners
-    detections_<method>_s<stride>.csv   cached ball detections (reused on reruns)
+    rims.json       rim position over time (for checking)
+    annotated.mp4   video with rim line, ball trail, running tally and made/miss banners
+    detections_<method>_s<stride>.csv   cached ball detections, reused on reruns
 
-Requirements: fixed camera (slow moves are followed), the rim visible, one ball in play at a time.
+Works best with a fixed camera (slow pans are followed), the rim in view and one ball in play.
 Settings: config.yaml sections "auto", "tracker", "shot_logic".
 """
 import argparse
@@ -53,10 +59,14 @@ def process(video, method, cfg, out_dir, stride, rim_from):
     n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     vid = os.path.splitext(os.path.basename(video))[0]
     ap = load_auto_params()
+    # running YOLO for the rim on every frame is a waste since it barely moves,
+    # so only check it every couple of seconds (counted in processed frames, hence / stride)
     rim_every = max(1, int(round(ap["rim_every_sec"] * fps / stride)))
     det_path = os.path.join(out_dir, f"detections_{method}_s{stride}.csv")
     rim_path = os.path.join(out_dir, f"rim_samples_s{stride}.json")
 
+    # detections + rim samples are cached on disk, so a rerun (e.g. after tweaking the
+    # shot logic) can skip the slow part and go straight to tracking
     need_dets = not os.path.exists(det_path)
     need_rims = rim_from is None and not os.path.exists(rim_path)
     if need_dets or need_rims:
@@ -71,6 +81,7 @@ def process(video, method, cfg, out_dir, stride, rim_from):
         dets, i = [], 0
         print(f"{vid}: reading {n} frames (every {stride})...")
         while True:
+            # skipped frames: grab() just moves past the frame without decoding it, much faster than read()
             if i % stride:
                 if not cap.grab():
                     break
@@ -79,12 +90,13 @@ def process(video, method, cfg, out_dir, stride, rim_from):
             ok, frame = cap.read()
             if not ok:
                 break
-            p = i // stride
+            p = i // stride  # index in "processed frame" units, which is what the tracker works in
             if detector:
                 dets.append(detector.detect_all(frame, int(cfg.get('candidates', {}).get('max_candidates', 5))))
             if finder and p % rim_every == 0:
                 finder.detect(frame, p)
             i += 1
+            # rough progress print every ~10% (the < stride check is so we don't skip past it)
             if n and i % max(1, n // 10) < stride:
                 print(f"  {100 * i // n}%")
         if detector:
@@ -94,8 +106,10 @@ def process(video, method, cfg, out_dir, stride, rim_from):
     cap.release()
 
     dets = load_candidates(det_path)
-    tfps = fps / stride
+    tfps = fps / stride  # effective frame rate of the track after skipping frames
     if rim_from:
+        # manual mode: turn the clicked rim points into the same (frame, rim) timeline format
+        # the auto rim finder produces, so everything after this doesn't care where it came from
         rims = json.load(open(rim_from))
         if vid not in rims:
             raise SystemExit(f"{vid} not in {rim_from}")
@@ -105,6 +119,7 @@ def process(video, method, cfg, out_dir, stride, rim_from):
         if not samples:
             raise SystemExit(f"{vid}: rim never detected. Check the hoop is visible, lower auto: "
                              f"rim_conf in config.yaml, or use --rim-from with clicked rim points.")
+        # median smoothing gets rid of the odd bad detection (e.g. a frame where YOLO boxed the backboard)
         timeline = smooth_rims(samples, ap["rim_smooth"])
     json.dump({"stride": stride, "fps": fps, "timeline": timeline},
               open(os.path.join(out_dir, "rims.json"), "w"))
@@ -112,9 +127,13 @@ def process(video, method, cfg, out_dir, stride, rim_from):
     track = track_clip(dets, tfps)
     shots = []
     for k, (ws, we) in enumerate(find_attempts(track, timeline, tfps), 1):
+        # use the rim from the middle of the attempt, in case the camera drifted during the video
         rim = rim_at(timeline, (ws + we) // 2)
         dec = decide(track[ws: we + 1], rim, fps=tfps)
+        # decide() gives frames relative to the window, so shift back to whole-video frames.
+        # if there's no crossing frame (e.g. "never above rim") just show the result at the end of the window
         dframe = ws + dec["frame"] if dec["frame"] is not None else we
+        # everything below is converted back to ORIGINAL video frames (multiply by stride)
         shots.append({"shot": k, "start_frame": ws * stride, "end_frame": we * stride + stride - 1,
                       "decision_frame": dframe * stride, "start_sec": round(ws * stride / fps, 2),
                       "end_sec": round((we * stride + stride - 1) / fps, 2),
@@ -138,16 +157,18 @@ def write_results(out_dir, vid, method, shots):
 def render(video, out_dir, fps, stride, track, timeline, shots):
     cap = cv2.VideoCapture(video)
     W, H = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    # write with OpenCV's mp4v first (always available), then re-encode with ffmpeg at the end
     raw = os.path.join(out_dir, "annotated_mp4v.mp4")
     writer = cv2.VideoWriter(raw, cv2.VideoWriter_fourcc(*"mp4v"), fps, (W, H))
     s = max(0.6, H / 720)  # text scale
-    trail = max(2, int(0.4 * fps / stride))
-    banner_len = int(1.0 * fps)
+    trail = max(2, int(0.4 * fps / stride))  # show about the last 0.4s of ball positions
+    banner_len = int(1.0 * fps)  # MADE/MISS banner stays up for 1 second
     i, done, made = 0, 0, 0
     while True:
         ok, frame = cap.read()
         if not ok:
             break
+        # the track only has one entry per processed frame, so map this video frame onto it
         p = min(i // stride, len(track) - 1)
         rim = rim_at(timeline, p)
         if rim:
@@ -155,8 +176,11 @@ def render(video, out_dir, fps, stride, track, timeline, shots):
         for j in range(max(0, p - trail), p + 1):
             t = track[j]
             if t is not None:
+                # orange = Kalman was coasting (predicting with no detection), yellow = actually detected
                 cv2.circle(frame, (int(t[0]), int(t[1])), max(3, int(4 * s)),
                            (0, 140, 255) if len(t) > 2 and t[2] else (0, 255, 255), -1)
+        # only count a shot in the tally once we reach the frame where it was decided,
+        # otherwise the score would update before the ball even gets to the rim
         while done < len(shots) and i >= shots[done]["decision_frame"]:
             made += shots[done]["result"] == "made"
             done += 1
@@ -201,10 +225,13 @@ def main():
     args = p.parse_args()
 
     cfg = load_config(args.config)
+    # expand wildcards ourselves too (Windows shells don't), and keep the raw name if nothing matched
+    # so process() gives a proper "cannot open" error
     videos = [v for pat in args.video for v in (glob.glob(pat) or [pat])]
     for video in videos:
         vid = os.path.splitext(os.path.basename(video))[0]
         tag = "manual_rim" if args.rim_from else "auto_rim"
+        # separate output folder per method / rim source so runs don't overwrite each other
         out_dir = os.path.join(args.out, f"{vid}_{args.method}_{tag}")
         os.makedirs(out_dir, exist_ok=True)
         fps, n, track, timeline, shots = process(video, args.method, cfg, out_dir,

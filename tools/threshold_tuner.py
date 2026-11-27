@@ -1,26 +1,26 @@
 """
-threshold_tuner.py - tune the classical detector's thresholds with sliders.
-Use DEV clips only; once happy, press "w" to write the values into config.yaml.
+threshold_tuner.py - sliders for the classical detector's thresholds, with the result
+shown live on dev clips. "w" saves the current values into config.yaml (section classical).
 
-Usage (from the repo root):
+Usage (repo root):
     python tools/threshold_tuner.py --clips data/dev_clips
     python tools/threshold_tuner.py --clips data/dev_clips/test_07_shot004.mp4
 
 Windows:
-    "tuner"     left = frame with candidates, right = final mask
-                green circle  = chosen ball (best candidate)
-                yellow circle = passed the filters but not chosen
-                red circle    = rejected (area or circularity); label shows area / circularity
-    "controls"  sliders for every threshold (changes apply immediately)
+    "tuner"     left: frame with candidates drawn on, right: one of the masks
+                    green circle   chosen ball (best candidate)
+                    yellow circle  passed the filters but not chosen
+                    red circle     rejected by area or circularity, labelled area/circularity
+    "controls"  one slider per threshold, changes apply straight away
 
-Keys (click the "tuner" window first):
+Keys (with the "tuner" window focused):
     space   play / pause            d / a   next / previous frame
-    n / p   next / previous clip    m       cycle right panel: final mask / colour / motion
-    w       write current values to config.yaml       q   quit
+    n / p   next / previous clip    m       right panel: final mask -> colour -> motion
+    w       write values to config.yaml      q   quit
 
-Note: the motion mask (MOG2) needs a few frames to learn the background. Whenever you
-jump or change a slider, the tuner replays the previous --warmup frames so the mask
-looks the way it would in a real run.
+The motion mask (MOG2) needs a few frames to learn the background, so after a jump or a
+slider change the previous --warmup frames are replayed first. That way the mask matches
+what a normal run would produce at that frame.
 """
 import argparse
 import glob
@@ -30,11 +30,14 @@ import sys
 import cv2
 import numpy as np
 
+# add the repo root to the import path so this script can use the top-level modules
+# even though it lives inside tools/
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config import load_config, save_config  # noqa: E402
 from detectors.classical import DEFAULTS, ClassicalDetector  # noqa: E402
 
 # slider name -> (config key, max value, scale): config value = slider / scale
+# (OpenCV sliders only do integers, so circularity 0-1 is shown as 0-100)
 SLIDERS = [
     ("H low", "h_low", 179, 1),
     ("H high", "h_high", 179, 1),
@@ -47,7 +50,7 @@ SLIDERS = [
     ("Motion on", "use_motion", 1, 1),
     ("MOG2 var thr", "mog2_var_threshold", 100, 1),
 ]
-MAX_W = 1600
+MAX_W = 1600  # the side-by-side view gets shrunk to fit on screen
 PANELS = ["mask", "colour", "motion"]
 
 
@@ -56,15 +59,17 @@ def read_params():
     for label, key, _, scale in SLIDERS:
         v = cv2.getTrackbarPos(label, "controls")
         out[key] = v / scale if scale != 1 else v
-    out["mog2_history"] = DEFAULTS["mog2_history"]
+    out["mog2_history"] = DEFAULTS["mog2_history"]  # no slider for this one, just keep the default
     return out
 
 
 def draw(frame, det, dbg, panel):
     vis = frame.copy()
+    # every blob the detector looked at, ok = it passed the area/circularity filters
     for (x, y, r, area, circ, ok) in dbg["candidates"]:
         colour = (0, 255, 255) if ok else (0, 0, 255)
         cv2.circle(vis, (int(x), int(y)), max(int(r), 3), colour, 2)
+        # for rejected blobs, print the numbers so you can see how far off the thresholds they are
         if not ok:
             cv2.putText(vis, f"{int(area)}/{circ:.2f}", (int(x) + 6, int(y) - 6),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.45, colour, 1)
@@ -88,6 +93,7 @@ def main():
     if not clips:
         raise SystemExit(f"No clips found in {args.clips}")
     cfg = load_config(args.config)
+    # sliders start at whatever is in config.yaml right now (or the defaults if it's not set)
     start = dict(DEFAULTS)
     start.update(cfg.get("classical", {}))
 
@@ -95,6 +101,7 @@ def main():
     cv2.namedWindow("controls", cv2.WINDOW_NORMAL)
     cv2.resizeWindow("controls", 500, 420)
     for label, key, vmax, scale in SLIDERS:
+        # the callback does nothing on purpose, the main loop reads the slider values every frame
         cv2.createTrackbar(label, "controls", int(round(start[key] * scale)), vmax, lambda v: None)
 
     def open_clip(i):
@@ -109,8 +116,12 @@ def main():
 
     while True:
         params = read_params()
+        # only rerun the detector when the clip, frame or a slider actually changed,
+        # otherwise just redraw the cached result (keeps the window responsive when paused)
         want = (ci, pos, tuple(sorted(params.items())))
         if want != det_state:
+            # if we just moved to the next frame with the same settings, the detector's
+            # background model is already up to date and we can keep going from here
             sequential = (det_state is not None and det_state[0] == ci
                           and det_state[2] == want[2] and pos == det_state[1] + 1)
             if not sequential:
@@ -140,7 +151,7 @@ def main():
         cv2.imshow("tuner", img)
 
         key = cv2.waitKey(30 if playing else 50) & 0xFF
-        if key == 255:
+        if key == 255:  # 255 = no key pressed
             if playing:
                 pos = min(pos + 1, n_frames - 1)
             continue
@@ -160,6 +171,8 @@ def main():
             cap, n_frames = open_clip(ci)
             pos, det_state, cached = 0, None, None
         elif key == ord("w"):
+            # reload the config right before saving so we only replace the classical section
+            # and don't undo anything that was changed in the file while the tuner was open
             cfg = load_config(args.config)
             cfg["classical"] = {k: (round(v, 2) if isinstance(v, float) else v)
                                 for k, v in read_params().items()}

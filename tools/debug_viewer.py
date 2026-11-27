@@ -1,30 +1,33 @@
 """
-debug_viewer.py - play clips with detections, track, rim line and the made/miss decision drawn on.
-Use it on DEV clips to debug the tracker and the made/miss rule, and later on test clips
-to collect failure-case images (press "s").
+debug_viewer.py - plays clips with the detections, track, rim line and made/miss decision
+drawn on top. Used on dev clips to debug the tracker and the made/miss rule, and on test
+clips to save images of failure cases (s key).
 
-Usage (from the repo root), after run_detectors.py has saved detections:
+Usage (repo root, after run_detectors.py has saved detections):
     python tools/debug_viewer.py --clips data/dev_clips --method pretrained
     python tools/debug_viewer.py --clips data/dev_clips --method classical --only-wrong
     python tools/debug_viewer.py --clips data/dev_clips --method finetuned --clip test_07_shot004 --no-kalman
 
-What it draws:
-    green line + ticks  rim (from data/rim_points.json)
-    blue circles        ball candidates this frame (thick = most confident)
-    grey circle + cross candidate removed by the static filter (doesn't move: light, logo...)
-    yellow trail        tracked position (orange dots = coasting, i.e. predicted with no detection)
-    magenta X           where the decision says the ball crossed rim height
-    top text            true label (labels.csv), predicted label, CORRECT / WRONG, decision reason
+Options:
+    --clip         show just this clip
+    --only-wrong   only clips where the predicted label doesn't match labels.csv
+    --no-kalman    raw top detection per frame instead of the Kalman track
 
-The track and decision come from your own code, if it exists yet:
-    tracking/kalman.py : track_clip(dets, fps, use_kalman=True) -> list of (x, y) / (x, y, coasting) / None per frame
-    shot_logic.py      : decide(track, rim) -> {"label": "made"|"miss", "crossing": (x, y) or None,
-                                                  "frame": int or None, "reason": str}
-Until those exist, the viewer shows detections and the rim only.
+On screen:
+    green line + ticks   rim (from data/rim_points.json)
+    blue circles         ball candidates in this frame (thick = most confident)
+    grey circle + cross  candidate removed by the static filter (doesn't move: lights, logos...)
+    yellow trail         tracked position (orange dots = coasting, predicted with no detection)
+    magenta X            where the decision says the ball crossed rim height
+    top text             true label, predicted label, CORRECT / WRONG, decision reason
+
+The tracker (tracking/kalman.py) and the shot logic (shot_logic.py) are imported if they
+are available; without them only the detections and the rim are shown.
 
 Keys:
-    space play/pause   d/a next/prev frame   n/p next/prev clip
-    s save this frame to results/failures/<method>/   q quit
+    space   play / pause            d / a   next / previous frame
+    n / p   next / previous clip    s       save this frame to results/failures/<method>/
+    q       quit
 """
 import argparse
 import csv
@@ -34,11 +37,15 @@ import sys
 
 import cv2
 
+# add the repo root to the import path so this script can use the top-level modules
+# even though it lives inside tools/
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from detectors.io import load_candidates  # noqa: E402
 from tracking.candidates import remove_static  # noqa: E402
 from rim import get_rim  # noqa: E402
 
+# these imports are optional so the viewer still works (showing just detections + rim)
+# before the tracker and shot logic were written
 try:
     from tracking.kalman import track_clip
 except ImportError:
@@ -61,17 +68,21 @@ def load_labels(clip_dir):
 
 
 def analyse(clip_id, labels, rims, det_dir, use_kalman, fps):
-    """Load detections and run your tracker / decision (if present) for one clip."""
+    """Load detections, then run the tracker and made/miss decision (if available) for one clip."""
     det_path = os.path.join(det_dir, clip_id + ".csv")
     dets = None
     if os.path.exists(det_path):
+        # same static filter as the real pipeline. we keep the removed ones too so they can
+        # be drawn in grey, to see if the filter threw away the actual ball
         kept, removed = remove_static(load_candidates(det_path), fps)
         dets = (kept, removed)
     meta = labels.get(clip_id, {})
+    # if the clip isn't in labels.csv, guess the video id from the clip name
     rim = get_rim(rims, meta.get("source_video", clip_id.rsplit("_shot", 1)[0]),
                   int(float(meta.get("start_frame", 0) or 0)), clip_id)
     track = decision = None
     if dets is not None and track_clip is not None:
+        # static filter is off here because we already ran it above (no point doing it twice)
         track = track_clip(dets[0], fps, use_kalman=use_kalman, static_params={"static_filter": False})
     if track is not None and rim is not None and decide is not None:
         decision = decide(track, rim, fps=fps)
@@ -79,6 +90,7 @@ def analyse(clip_id, labels, rims, det_dir, use_kalman, fps):
 
 
 def overlay(frame, i, dets, rim, track, decision, truth, clip_id, method):
+    # all coordinates are in original video pixels, P() scales them to the (possibly shrunk) display
     s = min(1.0, MAX_W / frame.shape[1], MAX_H / frame.shape[0])
     img = cv2.resize(frame, None, fx=s, fy=s) if s < 1 else frame.copy()
     P = lambda x, y: (int(x * s), int(y * s))  # noqa: E731
@@ -88,6 +100,7 @@ def overlay(frame, i, dets, rim, track, decision, truth, clip_id, method):
         for x in (rim["left"], rim["right"]):
             cv2.line(img, P(x, rim["y"] - 8), P(x, rim["y"] + 8), (0, 255, 0), 2)
     if track:
+        # draw the last TRAIL frames of the track up to the current frame
         for j in range(max(0, i - TRAIL), min(i + 1, len(track))):
             t = track[j]
             if t is None:
@@ -107,6 +120,7 @@ def overlay(frame, i, dets, rim, track, decision, truth, clip_id, method):
         cx, cy = P(*decision["crossing"])
         cv2.drawMarker(img, (cx, cy), (255, 0, 255), cv2.MARKER_TILTED_CROSS, 18, 2)
 
+    # text at the top: what the label says vs what we predicted, and why
     pred = decision["label"] if decision else "-"
     verdict = "" if not decision or not truth else ("CORRECT" if pred == truth else "WRONG")
     lines = [f"{clip_id}  [{method}]  frame {i}",
@@ -143,6 +157,7 @@ def main():
     if args.clip:
         clip_ids = [c for c in clip_ids if c == args.clip]
     if args.only_wrong:
+        # run every clip through the decision first and keep only the ones it got wrong
         if decide is None or track_clip is None:
             raise SystemExit("--only-wrong needs tracking/kalman.py and shot_logic.py")
         keep = []
@@ -165,13 +180,17 @@ def main():
         fps = cap.get(cv2.CAP_PROP_FPS) or 30
         dets, rim, track, decision, truth = analyse(clip_id, labels, rims, det_dir,
                                                     not args.no_kalman, fps)
+        # nav is set when we want to leave this clip: 1 = next, -1 = previous, "quit"
         i, frame_i, frame, nav = 0, -1, None, None
         while nav is None:
             if i != frame_i:
+                # only seek when jumping around, reading the next frame in order is much faster
                 if i != frame_i + 1:
                     cap.set(cv2.CAP_PROP_POS_FRAMES, i)
                 ok, frame = cap.read()
                 if not ok:
+                    # hit the end: stay on the last good frame. if we never read a single
+                    # frame the clip is broken, so skip to the next one
                     i, playing = max(frame_i, 0), False
                     if frame is None:
                         nav = 1
@@ -179,8 +198,9 @@ def main():
                 frame_i = i
             img = overlay(frame, i, dets, rim, track, decision, truth, clip_id, args.method)
             cv2.imshow("debug_viewer", img)
+            # when playing, wait one frame's worth of time; when paused, wait for a key forever
             key = cv2.waitKey(max(1, int(1000 / fps)) if playing else 0) & 0xFF
-            if key == 255 and playing:
+            if key == 255 and playing:  # no key pressed, move on to the next frame
                 if i < n - 1:
                     i += 1
                 else:

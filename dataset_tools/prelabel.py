@@ -1,15 +1,17 @@
 """
-prelabel.py - draft ball boxes with pretrained YOLO so you only correct them in Roboflow.
+prelabel.py - draft ball boxes from the pretrained YOLO, so frames get corrected in
+Roboflow instead of labelled from scratch.
 
 Usage:
     python prelabel.py --images data/frames_to_label --conf 0.15
+    (--imgsz 1280 finds small, far-away balls much more often, but is slower)
 
-Writes a YOLO-format .txt next to each image (class 0 = basketball) plus classes.txt.
-Upload the folder (images + .txt + classes.txt) to Roboflow; it reads YOLO labels.
+Writes a YOLO-format .txt next to each image (class 0 = basketball) and a classes.txt.
+Roboflow reads this format directly when the folder (images + .txt + classes.txt) is uploaded.
 
-IMPORTANT: these are drafts from the COCO "sports ball" class. Check every frame in
-Roboflow: fix wrong boxes, add missed balls, and draw hoop boxes (class 1) by hand.
-Low conf on purpose: deleting a wrong box is faster than drawing a missing one.
+The drafts come from COCO's "sports ball" class, so they still get checked frame by frame
+in Roboflow: wrong boxes removed, missed balls added, and hoop boxes (class 1) drawn by hand.
+Confidence is low on purpose, since deleting a wrong box is quicker than drawing a missing one.
 """
 import argparse
 import glob
@@ -17,7 +19,7 @@ import os
 
 from ultralytics import YOLO
 
-COCO_SPORTS_BALL = 32
+COCO_SPORTS_BALL = 32  # class id of "sports ball" in the COCO dataset the pretrained model was trained on
 
 
 def main():
@@ -35,14 +37,18 @@ def main():
     for path in paths:
         r = model.predict(path, conf=args.conf, imgsz=args.imgsz,
                           classes=[COCO_SPORTS_BALL], verbose=False)[0]
+        # YOLO label format: class x_centre y_centre width height, all as fractions of the image size.
+        # everything is written as class 0 (basketball), since COCO's class number means nothing here
         lines = [
             f"0 {x:.6f} {y:.6f} {w:.6f} {h:.6f}"
             for x, y, w, h in r.boxes.xywhn.tolist()
         ]
         with_ball += bool(lines)
+        # write a .txt even when it's empty, an empty file tells Roboflow "no objects" for that image
         with open(os.path.splitext(path)[0] + ".txt", "w") as f:
             f.write("\n".join(lines))
 
+    # Roboflow uses this to name the classes (line 0 = class 0, line 1 = class 1)
     with open(os.path.join(args.images, "classes.txt"), "w") as f:
         f.write("basketball\nhoop\n")
     print(f"Pre-labelled {len(paths)} images; {with_ball} have at least one draft ball box.")

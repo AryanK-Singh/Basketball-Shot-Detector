@@ -1,12 +1,12 @@
 """
-move_video_split.py - move one video's clips between splits (e.g. test -> dev), BEFORE any
-test evaluation has been looked at. Moves the .mp4 clips and their labels.csv rows, and
-updates the video's split in data/sources.csv. Rim points and detections are keyed by
-video/clip id, so they need no change.
+move_video_split.py - moves one video's clips from one split to another (e.g. test -> dev).
+Meant for use before any test results have been looked at, so the test set stays clean.
+Moves the .mp4 clips and their labels.csv rows, and updates the video's split in
+data/sources.csv. Rim points and detections are keyed by video/clip id, so they don't change.
 
 Usage (repo root):
     python tools/move_video_split.py --video test_17 --src data/test_clips --dst data/dev_clips --split dev
-Add --dry-run to see what would move.
+--dry-run only prints how many clips would move.
 """
 import argparse
 import csv
@@ -15,7 +15,7 @@ import shutil
 
 
 def read_rows(path):
-    if not os.path.exists(path):
+    if not os.path.exists(path):  # destination folder might not have a labels.csv yet
         return None, []
     with open(path, newline="") as f:
         r = csv.DictReader(f)
@@ -43,10 +43,11 @@ def main():
     moving = [r for r in src_rows if (r.get("source_video") or "").strip() == args.video]
     if not moving:
         raise SystemExit(f"No clips of {args.video} in {args.src}/labels.csv")
+    # read the destination too so we append to it instead of overwriting it
     dfields, dst_rows = read_rows(os.path.join(args.dst, "labels.csv"))
     print(f"Moving {len(moving)} clips of {args.video}: {args.src} -> {args.dst}")
     if args.dry_run:
-        return
+        return  # stop before touching any files
 
     os.makedirs(args.dst, exist_ok=True)
     for r in moving:
@@ -54,7 +55,10 @@ def main():
         if os.path.exists(src):
             shutil.move(src, os.path.join(args.dst, os.path.basename(src)))
         else:
+            # keep the labels in sync even if the video file is gone, so the csv files stay consistent
             print(f"  missing file {src} (label row moved anyway)")
+    # rewrite source labels without the moved rows, and add them to the destination
+    # (if the destination had no labels.csv yet, use the source's column names)
     write_rows(os.path.join(args.src, "labels.csv"), fields,
                [r for r in src_rows if r not in moving])
     write_rows(os.path.join(args.dst, "labels.csv"), dfields or fields, dst_rows + moving)
@@ -62,6 +66,7 @@ def main():
     with open(args.sources, newline="", encoding="utf-8") as f:
         rd = csv.DictReader(f)
         sfields, srows = rd.fieldnames, list(rd)
+    # also update sources.csv so the video is listed under its new split
     for r in srows:
         if r["video_id"] == args.video:
             r["split"] = args.split

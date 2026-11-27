@@ -1,21 +1,22 @@
 """
-Fix 2: net motion. A made shot makes the net swing; a miss usually leaves it still.
+net_motion.py - net motion check. When a shot goes in the net swings; on a miss it
+usually stays still. Used as a second opinion on top of the made/miss rule.
 
-Per clip: motion(t) = mean absolute difference between consecutive (blurred, grey) frames
-inside a box just below the rim (where the net hangs). Then:
-    baseline  = median motion over the whole clip (camera noise, compression flicker)
-    energy    = mean motion in a window around the rim crossing, divided by the baseline
-                (if the rule found no crossing: the largest such window anywhere in the clip)
-A high energy means "the net moved". Classical CV: frame differencing in a fixed region.
+For each clip, motion(t) = mean absolute difference between consecutive frames (grey,
+blurred) inside a box just below the rim, where the net hangs.
+    baseline  median motion over the whole clip (camera noise, compression flicker)
+    energy    mean motion in a short window around the rim crossing, divided by the baseline
+              (no crossing found: the busiest window of that length anywhere in the clip)
+High energy = the net moved. Plain frame differencing in a fixed region, no learning.
 
-How it combines with the rule (config.yaml  net: mode):
-    off      rule only
-    confirm  a MADE call also needs net motion  (catches misses that drop in front of /
-             behind the rim, which look like makes from behind or in front)
-    rescue   a MISS because the ball was "never above rim" / "lost above rim" becomes MADE
-             if the net moved  (catches makes the detector lost high up)
+Modes (config.yaml  net: mode):
+    off      made/miss rule only
+    confirm  a "made" call also needs net motion; catches balls that drop just in front of
+             or behind the rim and look like makes from the camera's angle
+    rescue   a "miss" with reason "never above rim" / "lost above rim" becomes "made" if the
+             net moved; catches makes where the detector lost the ball up high
     both     confirm + rescue
-The threshold is chosen on DEV clips with tools/tune_net.py, then frozen.
+The threshold is picked on dev clips with tools/tune_net.py and left fixed for the test run.
 """
 import csv
 import os
@@ -35,6 +36,7 @@ DEFAULTS = {
 
 
 def load_net_params(params=None):
+    # same layering as the other modules: defaults, then config.yaml, then whatever is passed in
     p = dict(DEFAULTS)
     try:
         from config import load_config
@@ -49,10 +51,12 @@ def load_net_params(params=None):
 
 
 def net_box(rim, shape, p):
+    # the box is sized in rim widths rather than pixels so it scales with how far away the hoop is
     h, w = shape[:2]
     rw = max(1, rim["right"] - rim["left"])
     x0 = int(max(0, rim["left"] - p["x_pad"] * rw))
     x1 = int(min(w, rim["right"] + p["x_pad"] * rw))
+    # start a little below the rim line so the rim itself (and the ball hitting it) isn't in the box
     y0 = int(max(0, rim["y"] + p["top"] * rw))
     y1 = int(min(h, rim["y"] + p["bottom"] * rw))
     return x0, y0, x1, y1
@@ -67,13 +71,15 @@ def clip_motion(path, rim, p=None):
         ok, frame = cap.read()
         if not ok:
             break
-        if box is None:
+        if box is None:  # need the frame size first, so the box is worked out on the first frame
             box = net_box(rim, frame.shape, p)
         x0, y0, x1, y1 = box
-        if x1 <= x0 or y1 <= y0:
+        if x1 <= x0 or y1 <= y0:  # rim at the edge of the frame, box is empty
             series.append(0.0)
             continue
+        # blur first so compression noise / sensor grain doesn't show up as "motion"
         g = cv2.GaussianBlur(cv2.cvtColor(frame[y0:y1, x0:x1], cv2.COLOR_BGR2GRAY), (5, 5), 0)
+        # average pixel change vs the previous frame; the first frame has nothing to compare to so it's 0
         series.append(0.0 if prev is None else float(np.mean(cv2.absdiff(g, prev))))
         prev = g
     cap.release()
@@ -98,11 +104,16 @@ def net_energy(series, fps, crossing_frame=None, p=None):
     p = load_net_params(p)
     if len(series) < 3:
         return 0.0
+    # baseline = typical motion level for this clip. skip frame 0 (always 0) and add a tiny
+    # number so a perfectly still clip doesn't divide by zero
     base = float(np.median(series[1:])) + 1e-3
     pre, post = int(round(p["pre_sec"] * fps)), max(1, int(round(p["post_sec"] * fps)))
     if crossing_frame is not None:
+        # we know when the ball went through, so only look at the net right around then
         a, b = max(1, crossing_frame - pre), min(len(series), crossing_frame + post + 1)
         return float(np.mean(series[a:b])) / base if b > a else 0.0
+    # no crossing: slide a window of the same length over the whole clip and take the
+    # busiest one, i.e. "did the net move a lot at any point?"
     n = pre + post + 1
     arr = np.asarray(series[1:])
     if len(arr) <= n:
@@ -111,6 +122,8 @@ def net_energy(series, fps, crossing_frame=None, p=None):
     return float(windows.max()) / base
 
 
+# only these miss reasons can be flipped to made by net motion. they're the cases where the
+# tracker probably just lost the ball; "crossed outside rim" etc. are real evidence of a miss
 RESCUABLE = ("never above rim", "lost above rim")
 
 
@@ -120,9 +133,11 @@ def combine(dec, energy, p=None):
     mode, moved = p["mode"], energy >= p["threshold"]
     if mode == "off":
         return dec
-    out = dict(dec)
+    out = dict(dec)  # copy so the original decision isn't modified
+    # confirm: a made shot should make the net move, if it didn't, call it a miss
     if mode in ("confirm", "both") and dec["label"] == "made" and not moved:
         out.update(label="miss", reason=f"{dec['reason']}; but net still (energy {energy:.1f})")
+    # rescue: the rule said miss only because the ball was lost, but the net moved, so it probably went in
     elif (mode in ("rescue", "both") and dec["label"] == "miss"
           and dec["reason"].startswith(RESCUABLE) and moved):
         out.update(label="made", reason=f"{dec['reason']}; but net moved (energy {energy:.1f})")

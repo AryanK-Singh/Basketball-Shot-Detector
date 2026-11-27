@@ -1,12 +1,13 @@
 """
-extract_frames.py - sample frames from clips so you can label ball/hoop boxes in Roboflow.
+extract_frames.py - saves a few frames from each clip for labelling ball/hoop boxes in Roboflow.
 
 Usage:
     python extract_frames.py --clips data/test_clips --out data/frames_to_label --per-clip 3
 
-Takes evenly spaced frames from each clip (skipping the first/last 10% where the ball
-is often not in flight). Output names keep the clip id: <clip_id>_f<frame>.jpg
-so you always know which video a frame came from (needed to avoid train/test leakage).
+Frames are evenly spaced over the middle 80% of each clip (the first and last 10% are
+mostly before the shot or after the ball has gone). File names keep the clip id,
+<clip_id>_f<frame>.jpg, so every frame can be traced back to its video. That is what keeps
+training and test frames from the same video apart.
 """
 import argparse
 import glob
@@ -29,14 +30,19 @@ def main():
         cap = cv2.VideoCapture(path)
         n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
         if n < 3:
-            continue
+            continue  # broken or super short clip
+        # only take frames from the middle 80% of the clip, the start and end are mostly
+        # the shooter getting ready or the ball already gone
         lo, hi = int(n * 0.1), max(int(n * 0.9), int(n * 0.1) + 1)
         idxs = np.linspace(lo, hi - 1, args.per_clip).astype(int)
         clip_id = os.path.splitext(os.path.basename(path))[0]
+        # set() because short clips can round two positions to the same frame
         for i in sorted(set(idxs)):
             cap.set(cv2.CAP_PROP_POS_FRAMES, int(i))
             ok, frame = cap.read()
             if ok:
+                # the clip id + frame number in the name is what lets the eval scripts match
+                # labelled frames back to the right clip later on
                 cv2.imwrite(os.path.join(args.out, f"{clip_id}_f{i:05d}.jpg"), frame)
                 total += 1
         cap.release()

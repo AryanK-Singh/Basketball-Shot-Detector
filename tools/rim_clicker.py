@@ -1,39 +1,41 @@
 """
-rim_clicker.py - click the rim once per video and save data/rim_points.json.
+rim_clicker.py - click the rim in each video and save it to data/rim_points.json.
 
-Usage (from the repo root):
-    python tools/rim_clicker.py                      # all dev + test videos in data/sources.csv
+Usage (repo root):
+    python tools/rim_clicker.py                              # every dev + test video in data/sources.csv
     python tools/rim_clicker.py --videos test_03 test_17 --redo
 
-For each video a frame is shown (5 s in). Click:
-    1st click = LEFT edge of the rim (front of the rim, where the ball would cross)
-    2nd click = RIGHT edge of the rim
-Rim height y = average of the two clicks' y. A zoom box follows the mouse for precision.
+Each video opens 5 s in. Two clicks define the rim:
+    1st click   left edge of the rim (front edge, where the ball crosses)
+    2nd click   right edge
+The rim height is the average y of the two clicks. A zoom box follows the mouse for precision.
 
 Keys:
-    enter / space   save and go to next video (needs both clicks)
-    r               redo the clicks
-    d / a           move 1 second forward / back (if the rim is hidden in this frame)
-    , / .           move 1 frame back / forward
-    l / j           move 10 seconds forward / back
-    s               skip this video for now
-    q               quit (everything saved so far is kept)
+    enter / space   save and move to the next video (needs both clicks)
+    n               save as a camera segment and keep going (see below)
+    r               clear the clicks
+    d / a           1 second forward / back (if the rim is hidden in this frame)
+    . / ,           1 frame forward / back
+    l / j           10 seconds forward / back
+    s               skip this video
+    q               quit; everything saved so far is kept
 
-EDITED VIDEO (framing changes between shots)? Click per clip instead:
-    python tools/rim_clicker.py --clip-dir data/dev_clips --clips test_06              # all its clips
-    python tools/rim_clicker.py --clip-dir data/dev_clips --clips test_06_shot011      # one clip
-    Saved under "_clips" in rim_points.json; a clip rim overrides the video's rim.
-    Check the result with:  python tools/check_rims.py --clips data/dev_clips
+Per-clip mode, for edited videos where the framing changes between shots:
+    python tools/rim_clicker.py --clip-dir data/dev_clips --clips test_06            # all its clips
+    python tools/rim_clicker.py --clip-dir data/dev_clips --clips test_06_shot011    # one clip
+    The rim currently used for the clip is drawn in blue; enter keeps it, two clicks replace it.
+    Saved under "_clips" in rim_points.json, where it overrides the video's rim.
+    tools/check_rims.py shows the result.
 
-CAMERA MOVES DURING THE VIDEO? Use segments:
-    1. At the start of the video, click L and R, then press  n  (= "rim for this segment").
-    2. Jump to the FIRST frame after the camera has moved (l / d / . to get there), click L and R.
-    3. Press  n  again for another segment, or  enter  if this is the last one.
-    Each segment applies from the frame where you pressed n / enter (the first from frame 0).
-    The clicked points stay on screen when you move through the video, so you can check
-    whether the line still sits on the rim later on.
+Camera segments, for videos where the camera moves partway through:
+    1. At the start of the video, click left and right, then press n.
+    2. Move to the first frame after the camera moved (l / d / .), click left and right.
+    3. n for another segment, or enter if it is the last one.
+    Each segment starts at the frame where n / enter was pressed (the first one at frame 0).
+    The clicked points stay on screen while moving through the video, which shows when
+    the line stops lining up with the rim.
 
-Output, keyed by video id (see rim.py):
+Output, keyed by video id (format described in rim.py):
     {"test_03": {"left": 812, "right": 868, "y": 344, "frame": 300},
      "test_06": {"segments": [{"from_frame": 0, ...}, {"from_frame": 5400, ...}]}}
 """
@@ -46,10 +48,12 @@ import sys
 
 import cv2
 
+# add the repo root to the import path so this script can use the top-level modules
+# even though it lives inside tools/
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from rim import get_rim  # noqa: E402
 
-MAX_W, MAX_H = 1280, 720
+MAX_W, MAX_H = 1280, 720  # big videos get shrunk to fit this, clicks are scaled back up
 ZOOM, ZOOM_SRC = 4, 40  # zoom factor, half-size of zoomed source area (display pixels)
 
 
@@ -57,8 +61,10 @@ def load_json(path):
     if os.path.exists(path):
         with open(path) as f:
             text = f.read().strip()
-        if not text:
+        if not text:  # empty file, treat it like a fresh start
             return {}
+        # stop with a clear message instead of a traceback (and don't overwrite a broken file,
+        # which could lose every rim clicked so far)
         try:
             return json.loads(text)
         except json.JSONDecodeError as e:
@@ -80,6 +86,8 @@ def click_video(path, start_sec=5.0, existing=None):
     n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     fps = cap.get(cv2.CAP_PROP_FPS) or 30
     pos = min(int(start_sec * fps), max(n - 1, 0))
+    # mouse is a 1-item list and scale lives in a dict so the mouse callback below can change
+    # them (a nested function can't reassign a plain variable from the outer function)
     clicks, mouse, segments = [], [None], []
     state = {"scale": 1.0}
 
@@ -95,10 +103,13 @@ def click_video(path, start_sec=5.0, existing=None):
     frame, frame_pos = None, -1
     try:
         while True:
+            # only seek + decode when the frame changed, otherwise reuse it (seeking is slow)
             if pos != frame_pos:
                 cap.set(cv2.CAP_PROP_POS_FRAMES, pos)
                 ok, frame = cap.read()
                 if not ok:
+                    # some videos report more frames than they can actually read near the end,
+                    # so step back a second and try again
                     pos = max(0, pos - int(fps))
                     continue
                 frame_pos = pos
@@ -107,6 +118,8 @@ def click_video(path, start_sec=5.0, existing=None):
             s = state["scale"]
             disp = cv2.resize(frame, None, fx=s, fy=s) if s < 1 else frame.copy()
 
+            # in per-clip mode, show the rim that's currently being used in blue so you can
+            # decide if it needs fixing at all
             if existing and not clicks:
                 ey = int(existing["y"] * s)
                 el, er = int(existing["left"] * s), int(existing["right"] * s)
@@ -119,10 +132,12 @@ def click_video(path, start_sec=5.0, existing=None):
                 cv2.circle(disp, p, 4, (0, 0, 255), -1)
                 cv2.putText(disp, "L" if i == 0 else "R", (p[0] - 6, p[1] - 10),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
+            # preview the rim line once both edges are clicked (at the average height, same as what gets saved)
             if len(clicks) == 2:
                 y = int((clicks[0][1] + clicks[1][1]) / 2 * s)
                 cv2.line(disp, (int(clicks[0][0] * s), y), (int(clicks[1][0] * s), y), (0, 255, 0), 2)
 
+            # on-screen instruction depends on how many clicks we have so far (0, 1 or 2)
             msg = ["click LEFT rim edge", "click RIGHT rim edge",
                    "enter = save, n = new camera segment, r = redo"][len(clicks)]
             if existing and not clicks:
@@ -137,6 +152,8 @@ def click_video(path, start_sec=5.0, existing=None):
             if mouse[0] is not None:  # zoom box around the cursor, drawn top-right
                 mx, my = mouse[0]
                 dh, dw = disp.shape[:2]
+                # cut out a small square around the cursor, blow it up with nearest-neighbour
+                # (so pixels stay sharp) and draw a crosshair, makes it easy to hit the rim edge exactly
                 x0, y0 = max(0, mx - ZOOM_SRC), max(0, my - ZOOM_SRC)
                 x1, y1 = min(dw, mx + ZOOM_SRC), min(dh, my + ZOOM_SRC)
                 if x1 > x0 and y1 > y0:
@@ -146,7 +163,7 @@ def click_video(path, start_sec=5.0, existing=None):
                     cx, cy = (mx - x0) * ZOOM, (my - y0) * ZOOM
                     cv2.line(z, (cx, 0), (cx, zh), (255, 255, 255), 1)
                     cv2.line(z, (0, cy), (zw, cy), (255, 255, 255), 1)
-                    if zw < dw and zh < dh - 40:
+                    if zw < dw and zh < dh - 40:  # only if it fits (40px down to stay under the text)
                         disp[40:40 + zh, dw - zw:dw] = z
 
             cv2.imshow(win, disp)
@@ -172,13 +189,15 @@ def click_video(path, start_sec=5.0, existing=None):
             elif key in (13, 10, ord(" "), ord("n")) and len(clicks) == 2:
                 (lx, ly), (rx, ry) = sorted(clicks)  # left = smaller x, whatever the click order
                 rim = {"left": round(lx), "right": round(rx), "y": round((ly + ry) / 2)}
+                # segment mode: the first segment always starts at frame 0, the later ones start
+                # at whatever frame you're on when you save them
                 if key == ord("n") or segments:
                     segments.append({"from_frame": 0 if not segments else pos, **rim})
                     clicks.clear()
                     if key == ord("n"):
                         continue
                     return {"segments": segments}
-                return {**rim, "frame": pos}
+                return {**rim, "frame": pos}  # single rim, frame is just saved for reference
             elif key in (13, 10, ord(" ")) and not clicks and segments:
                 return {"segments": segments}  # pressed n for the last segment, then enter
             elif key in (13, 10, ord(" ")) and not clicks and existing:
@@ -193,9 +212,12 @@ def click_clips(args, rims):
     Saved under rims["_clips"][clip_id]; these override the video's rim for that clip."""
     all_clips = sorted(f[:-4] for f in os.listdir(args.clip_dir) if f.endswith(".mp4"))
     wanted = args.clips or []
+    # --clips can be full clip ids or just a video id (which means all of that video's clips)
     ids = [c for c in all_clips
            if not wanted or c in wanted or c.rsplit("_shot", 1)[0] in wanted]
     clip_rims = rims.setdefault("_clips", {})
+    # start frames are needed to look up which camera segment a clip falls in, so the
+    # "current rim" shown in blue is the same one the pipeline would use
     starts = {}
     lp = os.path.join(args.clip_dir, "labels.csv")
     if os.path.exists(lp):
@@ -218,9 +240,11 @@ def click_clips(args, rims):
         if result == "skip":
             print(f"  skipped {cid}")
             continue
+        # a single clip only needs one rim, so if segments were made anyway just take the last one
         if "segments" in result:
             result = result["segments"][-1]
         clip_rims[cid] = {k: result[k] for k in ("left", "right", "y")}
+        # save after every clip so quitting halfway doesn't lose anything
         with open(args.out, "w") as f:
             json.dump(rims, f, indent=2)
         print(f"  {cid}: {clip_rims[cid]}")
@@ -243,11 +267,13 @@ def main():
     if args.clip_dir:
         return click_clips(args, rims)
     ids = args.videos or video_ids_from_sources(args.sources, args.splits.split(","))
+    # "_clips" is the per-clip section, not a video, so never try to open it
     todo = [v for v in ids if (args.redo or v not in rims) and v != "_clips"]
     print(f"{len(todo)} video(s) to click ({len(ids) - len(todo)} already done)")
 
     for vid in todo:
-        result = click_video(os.path.join(args.raw, vid + ".mp4"))
+        # some raw videos are iPhone .MOV files, use that if it exists, otherwise .mp4
+        result = click_video(os.path.join(args.raw, vid + (".MOV" if os.path.exists(os.path.join(args.raw, vid + ".MOV")) else ".mp4")))
         if result == "quit":
             break
         if result == "skip":

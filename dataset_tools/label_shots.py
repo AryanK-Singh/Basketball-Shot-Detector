@@ -1,28 +1,30 @@
 """
-label_shots.py - cut a long basketball video into one clip per shot and label each made/miss.
+label_shots.py - cuts a long basketball video into one clip per shot and labels each one
+made or miss.
 
 Usage:
     python label_shots.py --video raw_videos/practice1.mp4 --out data/test_clips
+    (--start-sec jumps past an intro, --every N changes how many makes are kept)
 
-Keys (click the video window first):
+Keys (with the video window focused):
     space   play / pause
-    d / a   step forward / back 1 frame
-    l / j   jump forward / back 30 frames
-    L / J   (shift) jump forward / back 10 seconds, to skip filler
-    ] / [   faster / slower playback (x1, x2, x4, x8, x16) while playing
-    s       mark shot START (just before release)
-    e       mark shot END (after ball passes/leaves the rim)
-    m       save marked clip as MADE
-    x       save marked clip as MISS
-    n       count a make you are SKIPPING (no clip saved)
-    c       clear marks
-    q       quit (progress is saved; rerun the same command to resume)
+    d / a   1 frame forward / back
+    l / j   30 frames forward / back
+    L / J   10 seconds forward / back, for skipping filler
+    ] / [   faster / slower playback while playing (x1, x2, x4, x8, x16)
+    s       mark shot start (just before the release)
+    e       mark shot end (after the ball passes or leaves the rim)
+    m       save the marked clip as made
+    x       save the marked clip as miss
+    n       count a make without saving a clip (a skipped make)
+    c       clear the start/end marks
+    q       quit; progress is saved and the same command picks up where it left off
 
-Sampling rule (default --every 3): label every miss, and every 3rd make.
-The top line counts makes seen and says whether the NEXT make should be labelled (m)
-or skipped (n). Press m or n once for every make you see, so the count stays right.
+Sampling (default --every 3): every miss is saved, but only every 3rd make. The top line
+shows the makes seen so far and whether the next make gets saved (m) or skipped (n).
+Each make needs exactly one m or n so the count stays right.
 
-Each saved clip goes to <out>/<video>_shotNNN.mp4 and a row is appended to <out>/labels.csv:
+Each saved clip goes to <out>/<video>_shotNNN.mp4, with a row appended to <out>/labels.csv:
     clip_id, source_video, start_frame, end_frame, fps, label
 Progress (makes seen, last frame) is kept in <out>/.progress_<video>.json
 """
@@ -35,6 +37,7 @@ import cv2
 
 
 def save_clip(cap, start, end, path, fps, size):
+    # copy frames start..end (inclusive) from the long video into a new clip file
     writer = cv2.VideoWriter(path, cv2.VideoWriter_fourcc(*"mp4v"), fps, size)
     cap.set(cv2.CAP_PROP_POS_FRAMES, start)
     for _ in range(start, end + 1):
@@ -56,7 +59,7 @@ def main():
 
     os.makedirs(args.out, exist_ok=True)
     csv_path = os.path.join(args.out, "labels.csv")
-    new_csv = not os.path.exists(csv_path)
+    new_csv = not os.path.exists(csv_path)  # if it's new we need to write the header row first
 
     cap = cv2.VideoCapture(args.video)
     if not cap.isOpened():
@@ -80,10 +83,12 @@ def main():
         makes_seen, pos = saved.get("makes_seen", 0), saved.get("pos", 0)
         print(f"Resuming {base}: frame {pos}, {makes_seen} makes seen so far")
 
+    # saved after every make/skip so quitting (or a crash) doesn't mess up the every-Nth-make count
     def save_progress():
         with open(prog_path, "w") as f:
             json.dump({"makes_seen": makes_seen, "pos": pos}, f)
 
+    # --start-sec wins over the saved position if both are given
     if args.start_sec is not None:
         pos = min(int(args.start_sec * fps), n_frames - 1)
 
@@ -102,6 +107,7 @@ def main():
             ok, frame = cap.read()
             decoder_pos = pos + 1
             if not ok:
+                # ran off the end of the video, go back to the last frame and pause
                 pos = max(0, n_frames - 1)
                 decoder_pos, last_pos = -1, None
                 playing = False
@@ -111,12 +117,15 @@ def main():
         secs = pos / fps
         info = (f"{int(secs // 60)}:{secs % 60:04.1f}  frame {pos}/{n_frames}  "
                 f"speed x{speeds[speed_i]}  start={start}  end={end}  saved={shot_idx}")
+        # we only keep every Nth make (otherwise makes would massively outnumber misses),
+        # this tells you whether the next one is a keeper
         next_make = "LABEL it (m)" if (makes_seen + 1) % args.every == 0 else "SKIP it (n)"
         hint = f"makes seen={makes_seen}  next make: {next_make}  misses: always label (x)"
         cv2.putText(frame, info, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 255), 2)
         cv2.putText(frame, hint, (10, 62), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
         cv2.imshow("label_shots", frame)
 
+        # playing: wait about one frame's time; paused: block until a key is pressed
         key = cv2.waitKey(max(1, int(1000 / fps)) if playing else 0) & 0xFF
         if playing and key == 255:  # no key pressed while playing
             step = speeds[speed_i]
@@ -158,6 +167,7 @@ def main():
         elif key == ord("c"):
             start = end = None
         elif key in (ord("m"), ord("x")):
+            # m = made, x = miss. both save the clip the same way, only the label is different
             if start is None or end is None or end <= start:
                 print("Mark a valid start (s) and end (e) first.")
                 continue
@@ -166,6 +176,7 @@ def main():
             clip_id = f"{base}_shot{shot_idx:03d}"
             save_clip(cap, start, end, os.path.join(args.out, clip_id + ".mp4"), fps, size)
             decoder_pos = -1  # save_clip moved the decoder
+            # append (not rewrite) so earlier rows are never touched
             with open(csv_path, "a", newline="") as f:
                 w = csv.writer(f)
                 if new_csv:
@@ -175,6 +186,7 @@ def main():
             if label == "made":
                 makes_seen += 1
             print(f"Saved {clip_id} ({label})  makes seen: {makes_seen}")
+            # reset the marks for the next shot
             start = end = None
             pos = min(pos + 1, n_frames - 1)
             save_progress()

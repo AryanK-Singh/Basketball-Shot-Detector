@@ -25,12 +25,15 @@ def save_candidates(path: str, cands: List[List[Detection]]) -> None:
         w = csv.writer(f)
         w.writerow(["frame", "x", "y", "r", "conf"])
         for i, frame_c in enumerate(cands):
+            # write an empty row for frames with nothing, so the file still has every frame
+            # (otherwise empty frames at the end of a clip would just disappear on load)
             if not frame_c:
                 w.writerow([i, "", "", "", ""])
             for d in frame_c:
                 w.writerow([i, f"{d.x:.2f}", f"{d.y:.2f}", f"{d.r:.2f}", f"{d.conf:.4f}"])
 
 
+# older one-detection-per-frame version, just wraps each detection in a list
 def save_detections(path: str, dets: List[Optional[Detection]]) -> None:
     save_candidates(path, [[d] if d is not None else [] for d in dets])
 
@@ -41,11 +44,12 @@ def load_candidates(path: str) -> List[List[Detection]]:
     with open(path) as f:
         for row in csv.DictReader(f):
             i = int(row["frame"])
-            n = max(n, i + 1)
+            n = max(n, i + 1)  # number of frames = highest frame number + 1
             lst = frames.setdefault(i, [])
-            if row["x"] != "":
+            if row["x"] != "":  # blank row = no candidate this frame
                 lst.append(Detection(float(row["x"]), float(row["y"]),
                                      float(row["r"]), float(row["conf"])))
+    # one list per frame (empty if nothing), best candidate first
     return [sorted(frames.get(i, []), key=lambda d: -d.conf) for i in range(n)]
 
 
