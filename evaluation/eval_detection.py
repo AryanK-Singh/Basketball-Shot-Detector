@@ -5,8 +5,8 @@ Usage (repo root, after run_detectors.py on the TEST clips for each method):
     python evaluation/eval_detection.py --gt data/test_frames_gt --clips data/test_clips
 
 Ground truth = the YOLOv8 export from Roboflow. Classes are read from its data.yaml:
-    target_ball      the ball being shot (the only thing a detection should find)
-    background_ball  other visible balls (used to explain wrong detections)
+    target_basketball  the ball being shot (the only thing a detection should find)
+    extra_basketball   other visible balls (used to explain wrong detections)
 Frame and clip come from each image's file name (test_03_shot004_f00031_jpg.rf.xxx.jpg ->
 clip test_03_shot004, frame 31), so Roboflow's renaming is fine.
 
@@ -134,8 +134,8 @@ def main():
     p.add_argument("--clips", default="data/test_clips")
     p.add_argument("--methods", nargs="*", default=METHODS)
     p.add_argument("--detections", default="results/detections")
-    p.add_argument("--target", default="target_ball")
-    p.add_argument("--background", default="background_ball")
+    p.add_argument("--target", default="target_basketball")
+    p.add_argument("--background", default="extra_basketball")
     p.add_argument("--tol", type=float, default=1.0, help="match distance in ball radii")
     p.add_argument("--sources", default="data/sources.csv")
     p.add_argument("--out", default="results/detection")

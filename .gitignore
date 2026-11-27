@@ -7,3 +7,12 @@ raw_videos/
 raw_videos/
 *.mp4
 *.mkv
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Scratch output
+runs/
+results/tmp_*/
+dets/
